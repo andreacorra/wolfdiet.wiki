@@ -1,1 +1,2 @@
-Welcome to the WolfDiet wiki!
+# Welcome to the WolfDiet wiki!
+
