@@ -1,1 +1,1 @@
-sidebar
+* [home] (https://github.com/andreacorra/WolfDiet/wiki/Home)
