@@ -1,7 +1,7 @@
 Table legend:
 * [WolfDiet](#WolfDiet)
 * [DietStudy](#DietStudy)
-* [SiteCharacteristic](#SiteCharacteristic)
+* [SiteCharacteristic](#SiteCharacteristic)  
 
 
 ## WolfDiet 
