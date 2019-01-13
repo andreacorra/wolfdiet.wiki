@@ -88,3 +88,74 @@ Name column | Key | Data types | Description
 id | Primary, Foreign | integer | database identifier for the source data for analysis
 name | | character varying | name of the source data for analysis
 
+
+## analytical_method
+> Dimension table with information on the analytical method 
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the analytical method
+name | | character varying | name of the analytical method
+
+
+## identification_method
+> Dimension table with information on the analytical method 
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the identification method
+name | | character varying | name of the identification method
+
+
+## temporal_scale
+> Dimension table with information on the temporal scale
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the temporal scale
+name | | character varying | name of the temporal scale
+
+
+## wolf_population
+> Dimension table with information on the wolf population
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the wolf population
+name | | character varying | name of the wolf population
+
+
+## biome
+> Dimension table with information on the biome
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the biome
+name | | character varying | name of the biome (derived from Terrestrial Ecoregions map)
+
+
+## altitude_range
+> Dimension table with information on the altitudinal range
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the altitudinal range
+name | | character varying | name of the altitudinal range
+
+
+## climate
+> Dimension table with information on the climate
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the climate
+name | | character varying | name of the climate category (derived from Koppen climate map)
+
+
+## type_study
+Dimension table with information on the type of study performed
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the type of study performed 
+name | | character varying | name of the type of study performed (scientific paper, thesis, etc)
