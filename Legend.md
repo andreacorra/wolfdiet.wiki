@@ -10,7 +10,7 @@ Table legend:
 * [wolf_population](#wolf_population)
 * [altitude_range](#altitude_range)
 * [biome](#biome)
-* [climate](#climate)
+* [climate](#climate)  
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
 ## WolfDiet 
