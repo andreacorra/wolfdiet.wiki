@@ -5,11 +5,11 @@ Name column | Key | Data types | Description
 ----------- | --- | ---------- | -----------
 **study_id** | Primary, Foreign | integer | database identifier for the diet study 
 site_id | Foreign | integer | database identifier for the study site
-Alces_alces | | double precision | percentage of use of Alces alces (scientific name for moose)
-Odocoileus_virginianus | | double precision | percentage of use of Odocoileus virginianus (scientific name for white-tailed deer)
-Odocoileus_hemionus | | double precision | percentage of use of Odocoileus hemionus (scientific name for black-tailed deer)
+Alces_alces | | double precision | percentage of use of Alces alces (Gray, 1821)
+Odocoileus_virginianus | | double precision | percentage of use of Odocoileus virginianus (Zimmermann, 1780)
+Odocoileus_hemionus | | double precision | percentage of use of Odocoileus hemionus (Rafinesque, 1817)
 ... ||||
-species_n | | double precision | percentage of use of *scientific_name_species* (scientific name for the *common name species*)  
+species_n | | double precision | percentage of use of *scientific_name_species*  
 total | | double precision | sum of the percentages of use of each food item
 insert_timestamp | | timestamp with tz | date and time when the record was uploaded into the database		
 update_timestamp | | timestamp with tz | date and time when the record was updated (last time)
@@ -17,5 +17,48 @@ note | | text | additional information
 responsible | | character varying | responsible for filling up the information in the database  
 
 
+## DietStudy
+> Dimension table with information on the diet study  
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the diet study 
+source | Foreign | integer | database identifier for the source data for analysis
+analytical_method | Foreign | integer | database identifier for the analytical method
+identification_method | Foreign | integer | database identifier for the identification method
+temporal_scale | Foreign | integer | database identifier for the temporal scale
+sample_size | | integer | total number of excrements analysed in the study
+surface_area | | integer | surface of the study area (in square kilometres)
+sampling_period | | character varying | start and end of data collection period
+time_series | | integer | number of intervals (seasons or years) used in the diet analysis
+spatial_effort | | double precision | density of excrements collected in the study area
+temporal_effort | | double precision | average number of excrements per interval 
+type_study | Foreign | integer | database identifier for the type of study performed
+doi | | text | Digital Object Identifier
+link | | text | link to the article
+insert_timestamp | | timestamp with tz | date and time when the record was uploaded into the database		
+update_timestamp | | timestamp with tz | date and time when the record was updated (last time)
+note | | text | additional information   
 
 
+## SiteCharacteristic
+> Dimension table with information on the study site  
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the study site
+study_area | | character varying | details about the location of study area
+latitude | | double precision | latitude of the study area centroid (EPSG 4326)
+longitude | | double precision | longitude of the study area centroid (EPSG 4326)
+geom_centroid | | geometry | geometry of the study area centroid (point)
+geom_area | | geometry | geometry of the study area (area)
+country | | character varying | country where the study was realized
+wolf_subspecies | | character varying | subspecies of Canis lupus 
+wolf_population | Foreign | integer | database identifier for the wolf population
+altitude_mean | | integer | average altitude in meters
+altitude_range | Foreign | integer | database identifier for the altitudinal range in meters
+biome | Foreign | integer | database identifier for the biome
+climate | Foreign | integer | database identifier for the climate
+insert_timestamp | | timestamp with tz | date and time when the record was uploaded into the database		
+update_timestamp | | timestamp with tz | date and time when the record was updated (last time)
+note | | text | additional information	
