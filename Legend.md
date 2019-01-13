@@ -1,6 +1,4 @@
-## Legend
-
-### WolfDiet 
+## WolfDiet 
 > Fact table with information on the diet  
 
 Name column | Key | Data types | Description
