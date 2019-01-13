@@ -1,0 +1,1 @@
+The complete bibliography of the studies reviewed and inserted in the database
