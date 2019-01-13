@@ -2,9 +2,15 @@ Table legend:
 * [WolfDiet](#WolfDiet)
 * [DietStudy](#DietStudy)
 * [SiteCharacteristic](#SiteCharacteristic)
-* [](#)
-* [](#)
-
+* [source](#source)
+* [analytical_method](#analytical_method)
+* [identification_method](#identification_method)
+* [temporal_scale](#temporal_scale)
+* [type_study](#type_study)
+* [wolf_population](#wolf_population)
+* [altitude_range](#altitude_range)
+* [biome](#biome)
+* [climate](#climate)
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
 ## WolfDiet 
