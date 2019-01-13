@@ -14,7 +14,7 @@
 
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
-## WolfDiet 
+# WolfDiet 
 > Fact table with information on the diet  
 
 Name column | Key | Data types | Description
@@ -33,7 +33,7 @@ note | | text | additional information
 responsible | | character varying | responsible for filling up the information in the database  
 
 
-## DietStudy
+# DietStudy
 > Dimension table with information on the diet study  
 
 Name column | Key | Data types | Description
@@ -57,7 +57,7 @@ update_timestamp | | timestamp with tz | date and time when the record was updat
 note | | text | additional information   
 
 
-## SiteCharacteristic
+# SiteCharacteristic
 > Dimension table with information on the study site  
 
 Name column | Key | Data types | Description
@@ -80,7 +80,7 @@ update_timestamp | | timestamp with tz | date and time when the record was updat
 note | | text | additional information	
 
 
-## source
+# source
 > Dimension table with information on the source data for analysis 
 
 Name column | Key | Data types | Description
@@ -89,7 +89,7 @@ id | Primary, Foreign | integer | database identifier for the source data for an
 name | | character varying | name of the source data for analysis
 
 
-## analytical_method
+# analytical_method
 > Dimension table with information on the analytical method 
 
 Name column | Key | Data types | Description
@@ -98,7 +98,7 @@ id | Primary, Foreign | integer | database identifier for the analytical method
 name | | character varying | name of the analytical method
 
 
-## identification_method
+# identification_method
 > Dimension table with information on the analytical method 
 
 Name column | Key | Data types | Description
@@ -107,7 +107,7 @@ id | Primary, Foreign | integer | database identifier for the identification met
 name | | character varying | name of the identification method
 
 
-## temporal_scale
+# temporal_scale
 > Dimension table with information on the temporal scale
 
 Name column | Key | Data types | Description
@@ -116,7 +116,7 @@ id | Primary, Foreign | integer | database identifier for the temporal scale
 name | | character varying | name of the temporal scale
 
 
-## wolf_population
+# wolf_population
 > Dimension table with information on the wolf population
 
 Name column | Key | Data types | Description
@@ -125,7 +125,7 @@ id | Primary, Foreign | integer | database identifier for the wolf population
 name | | character varying | name of the wolf population
 
 
-## biome
+# biome
 > Dimension table with information on the biome
 
 Name column | Key | Data types | Description
@@ -134,7 +134,7 @@ id | Primary, Foreign | integer | database identifier for the biome
 name | | character varying | name of the biome (derived from Terrestrial Ecoregions map)
 
 
-## altitude_range
+# altitude_range
 > Dimension table with information on the altitudinal range
 
 Name column | Key | Data types | Description
@@ -143,7 +143,7 @@ id | Primary, Foreign | integer | database identifier for the altitudinal range
 name | | character varying | name of the altitudinal range
 
 
-## climate
+# climate
 > Dimension table with information on the climate
 
 Name column | Key | Data types | Description
@@ -152,7 +152,7 @@ id | Primary, Foreign | integer | database identifier for the climate
 name | | character varying | name of the climate category (derived from Koppen climate map)
 
 
-## type_study
+# type_study
 Dimension table with information on the type of study performed
 
 Name column | Key | Data types | Description
