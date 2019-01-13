@@ -11,6 +11,7 @@ Table legend:
 * [altitude_range](#altitude_range)
 * [biome](#biome)
 * [climate](#climate)  
+
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
 ## WolfDiet 
