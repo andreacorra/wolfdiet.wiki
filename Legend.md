@@ -1,4 +1,4 @@
-**Preliminary** table legend:
+**Preliminary** legend for each database table:
 * [WolfDiet](#WolfDiet)
 * [DietStudy](#DietStudy)
 * [SiteCharacteristic](#SiteCharacteristic)
