@@ -1,4 +1,5 @@
-The _preliminary_ structure of the database is visualized using the functions in [datamodelr](https://github.com/bergant/datamodelr) and [DiagrammeR](https://github.com/rich-iannone/DiagrammeR). For the complete legend, click [here](https://github.com/andreacorra/WolfDiet/wiki/Legend).  
+The _preliminary_ structure of the database is visualized using the functions in [datamodelr](https://github.com/bergant/datamodelr) and [DiagrammeR](https://github.com/rich-iannone/DiagrammeR).  
+For the complete legend, click [here](https://github.com/andreacorra/WolfDiet/wiki/Legend).  
 
 ![ERD table](https://github.com/andreacorra/WolfDiet/blob/master/ERD_table.PNG)  
 
