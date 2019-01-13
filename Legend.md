@@ -62,3 +62,20 @@ climate | Foreign | integer | database identifier for the climate
 insert_timestamp | | timestamp with tz | date and time when the record was uploaded into the database		
 update_timestamp | | timestamp with tz | date and time when the record was updated (last time)
 note | | text | additional information	
+
+
+## source
+> Dimension table with information on the source data for analysis 
+
+Name column | Key | Data types | Description
+----------- | --- | ---------- | -----------
+id | Primary, Foreign | integer | database identifier for the source data for analysis
+name | | character varying | name of the source data for analysis
+
+* 1: excrement
+* 2: stomach
+* 3: carcass
+* 4: mix
+* 5: not defined
+
+
