@@ -1,8 +1,11 @@
 Table legend:
 * [WolfDiet](#WolfDiet)
 * [DietStudy](#DietStudy)
-* [SiteCharacteristic](#SiteCharacteristic)  
+* [SiteCharacteristic](#SiteCharacteristic)
+* [](#)
+* [](#)
 
+For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
 ## WolfDiet 
 > Fact table with information on the diet  
