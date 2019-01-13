@@ -1,3 +1,9 @@
+Table legend:
+* [WolfDiet](#WolfDiet)
+* [DietStudy](#DietStudy)
+* [SiteCharacteristic](#SiteCharacteristic)
+
+
 ## WolfDiet 
 > Fact table with information on the diet  
 
@@ -71,11 +77,4 @@ Name column | Key | Data types | Description
 ----------- | --- | ---------- | -----------
 id | Primary, Foreign | integer | database identifier for the source data for analysis
 name | | character varying | name of the source data for analysis
-
-* 1: excrement
-* 2: stomach
-* 3: carcass
-* 4: mix
-* 5: not defined
-
 
