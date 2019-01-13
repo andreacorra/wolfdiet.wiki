@@ -1,9 +1,9 @@
 The _preliminary_ structure of the database is visualized using the functions in [datamodelr](https://github.com/bergant/datamodelr) and [DiagrammeR](https://github.com/rich-iannone/DiagrammeR).
 
+![ERD table](https://github.com/andreacorra/WolfDiet/blob/master/ERD_table.PNG)  
+
 Hereafter, the script used to generate the entity relationship diagram (ERD) table:
 ```r
-# Model Diagram of Interconnected Data Frames
-# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # 
 library(datamodelr)
 library(DiagrammeR)
 library(dplyr)
