@@ -9,44 +9,43 @@ library(DiagrammeR)
 library(dplyr)
 
 
-## Fact table
-WolfDiet <- data.frame(
-  study_id = NA,
+## Fact table // main
+wolfdiet <- data.frame(
+  wolfdiet_id = NA,
+  diet_analysis_id = NA,
   site_id = NA,
-  Alces_alces = NA,
-  Odocoileus_virginianus = NA,
-  Odocoileus_hemionus = NA,
+  alces_alces = NA,
+  odocoileus_virginianus = NA,
+  odocoileus_hemionus = NA,
   species_n = NA,
   total = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
   note = NA,
-  responsible = NA
+  responsible = NA,
+  reference_id = NA
 )
 
-## Primary dimension tables
-DietStudy <- data.frame(
-  id = NA,	
-  source = NA,
-  analytical_method = NA,
-  identification_method = NA,
-  temporal_scale = NA,
+## Primary dimension tables // main
+diet_analysis <- data.frame(
+  diet_analysis_id = NA,	
+  source_id = NA,
+  analytical_method_id = NA,
+  identification_method_id = NA,
+  temporal_scale_id = NA,
   sample_size = NA,
   surface_area = NA,
   sampling_period = NA,
   time_series = NA,
   spatial_effort = NA,
   temporal_effort = NA,
-  type_study = NA,
-  DOI = NA,
-  link = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
   note = NA
 )
 
-SiteCharacteristic <- data.frame(
-  id = NA,
+site <- data.frame(
+  site_id = NA,
   study_area = NA,
   latitude = NA,
   longitude = NA,
@@ -54,111 +53,289 @@ SiteCharacteristic <- data.frame(
   geom_area = NA,
   country = NA,
   wolf_subspecies = NA,
-  wolf_population = NA,
+  wolf_population_id = NA,
   altitude_mean = NA,
-  altitude_range = NA,
-  biome = NA,
-  climate = NA,
+  altitude_range_id = NA,
+  biome_id = NA,
+  climate_id = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
   note = NA
 )
-  
-## Secondary dimension tables (aka 'look up' tables)  
-  source <- data.frame(
-    id = NA,
-    name = NA
-  )
 
-  analytical_method <- data.frame(
-    id = NA,
-    name = NA
-  )
-  
-  identification_method <- data.frame(
-    id = NA,
-    name = NA
-  )
-  
-  temporal_scale <- data.frame(
-    id = NA,
-    name = NA
-  )
-  
-  type_study <- data.frame(
-    id = NA,
-    name = NA
-  )
-  
-  wolf_population <- data.frame(
-    id = NA,
-    name = NA
-  )
-  
-  altitude_range <- data.frame(
-    id = NA,
-    name = NA
-  )
-  
-  biome <- data.frame(
-    id = NA,
-    name = NA
-  )
-  
-  climate <- data.frame(
-    id = NA,
-    name = NA
-  )
+reference <- data.frame(
+  reference_id = NA,
+  publication_year = NA,
+  type_study_id = NA,
+  original_language = NA,
+  doi = NA,
+  link = NA,
+  insert_timestamp = NA,
+  update_timestamp = NA,
+  note = NA
+)
 
+## Secondary dimension tables // look up table 
+lu_source <- data.frame(
+  source_id = NA,
+  source_description = NA
+)
+
+lu_analytical_method <- data.frame(
+  analytical_method_id = NA,
+  analytical_method_description = NA
+)
+
+lu_identification_method <- data.frame(
+  identification_method_id = NA,
+  identification_method_description = NA
+)
+
+lu_temporal_scale <- data.frame(
+  temporal_scale_id = NA,
+  temporal_scale_description = NA
+)
+
+lu_type_study <- data.frame(
+  type_study_id = NA,
+  type_study_description = NA
+)
+
+lu_wolf_population <- data.frame(
+  wolf_population_id = NA,
+  wolf_population_description = NA
+)
+
+lu_altitude_range <- data.frame(
+  altitude_range_id = NA,
+  altitude_range_description = NA
+)
+
+lu_biome <- data.frame(
+  biome_id = NA,
+  biome_description = NA
+)
+
+lu_climate <- data.frame(
+  climate_id = NA,
+  climate_description = NA
+)
+
+
+## Environmental and species range tables // env_data
+world_countries <- data.frame( # definition of columns to do
+  world_countries_id = NA,
+  world_countries_description = NA,
+  iso = NA,
+  continent = NA,
+  geom = NA,
+  filename = NA
+)
+
+world_dem <- data.frame( # definition of columns to do
+  world_dem_id = NA,
+  rast = NA,
+  filename = NA
+)
   
+world_biome <- data.frame( # definition of columns to do
+  world_biome_id = NA,
+  world_biome_description = NA,
+  eco_code = NA,
+  geom = NA,
+  filename = NA
+)
+
+world_climate <- data.frame( # definition of columns to do
+  world_climate_id = NA,
+  world_climate_description = NA,
+  koppen_code = NA,
+  geom = NA,
+  filename = NA
+)
+
+world_human_settlment <- data.frame( # definition of columns to do
+  world_human_settlment_id = NA,
+  world_human_settlment_description = NA,
+  geom = NA,
+  filename = NA
+)
+
+world_human_footprint <- data.frame( # definition of columns to do
+  world_human_footprint_id = NA,
+  world_human_footprint_description = NA,
+  geom = NA,
+  filename = NA
+)
+
+canis_lupus_distribution <- data.frame( # definition of columns to do
+  canis_lupus_distribution_id = NA,
+  rast = NA,
+  filename = NA
+)
+
+alces_alces_distribution <- data.frame( # definition of columns to do
+  alces_alces_distribution_id = NA,
+  rast = NA,
+  filename = NA
+)
+
+odocoileus_virginianus_distribution <- data.frame( # definition of columns to do
+  odocoileus_virginianus_distribution_id = NA,
+  rast = NA,
+  filename = NA
+)
+
+odocoileus_hemionus_distribution <- data.frame( # definition of columns to do
+  odocoileus_hemionus_distribution_id = NA,
+  rast = NA,
+  filename = NA
+)
+
+species_n_distribution <- data.frame( # definition of columns to do
+  species_n_distribution_id = NA,
+  rast = NA,
+  filename = NA
+)
+
+
+
+
 ## Create data model object from R data frames
-dm_f <- dm_from_data_frames(WolfDiet, DietStudy, SiteCharacteristic,
-                            source, analytical_method, identification_method, temporal_scale,
-                            type_study, wolf_population, altitude_range, biome, climate)
+dm_f <- dm_from_data_frames(
+  wolfdiet,
+  diet_analysis,
+  site,
+  reference,
+  lu_source,
+  lu_analytical_method,
+  lu_identification_method,
+  lu_temporal_scale,
+  lu_type_study,
+  lu_wolf_population,
+  lu_altitude_range,
+  lu_biome,
+  lu_climate
+  # world_countries,
+  # world_dem,
+  # world_biome,
+  # world_climate,
+  # world_human_settlment,
+  # world_human_footprint,
+  # canis_lupus_distribution,
+  # alces_alces_distribution,
+  # odocoileus_virginianus_distribution,
+  # odocoileus_hemionus_distribution,
+  # species_n_distribution
+)
 
 
 ## Set column as a primary keys
 dm_f <- dm_f %>%
-  dm_set_key("WolfDiet", "study_id") %>%
-  dm_set_key("DietStudy", "id") %>%
-  dm_set_key("SiteCharacteristic", "id") %>%
-  dm_set_key("source", "id") %>%
-  dm_set_key("analytical_method", "id") %>%
-  dm_set_key("identification_method", "id") %>%
-  dm_set_key("temporal_scale", "id") %>%
-  dm_set_key("type_study", "id") %>%
-  dm_set_key("wolf_population", "id") %>%
-  dm_set_key("altitude_range", "id") %>%
-  dm_set_key("biome", "id") %>%
-  dm_set_key("climate", "id")
+  dm_set_key("wolfdiet", "wolfdiet_id") %>%
+  dm_set_key("diet_analysis", "diet_analysis_id") %>%
+  dm_set_key("site", "site_id") %>%
+  dm_set_key("reference", "reference_id") %>%
+  dm_set_key("lu_source", "source_id") %>%
+  dm_set_key("lu_analytical_method", "analytical_method_id") %>%
+  dm_set_key("lu_identification_method", "identification_method_id") %>%
+  dm_set_key("lu_temporal_scale", "temporal_scale_id") %>%
+  dm_set_key("lu_type_study", "type_study_id") %>%
+  dm_set_key("lu_wolf_population", "wolf_population_id") %>%
+  dm_set_key("lu_altitude_range", "altitude_range_id") %>%
+  dm_set_key("lu_biome", "biome_id") %>%
+  dm_set_key("lu_climate", "climate_id")
+  # dm_set_key("world_countries", "world_countries_id") %>%
+  # dm_set_key("world_dem", "world_dem_id") %>%
+  # dm_set_key("world_biome", "world_biome_id") %>%
+  # dm_set_key("world_climate", "world_climate_id") %>%
+  # dm_set_key("world_human_settlment", "world_human_settlment_id") %>%
+  # dm_set_key("world_human_footprint", "world_human_footprint_id") %>%
+  # dm_set_key("canis_lupus_distribution", "canis_lupus_distribution_id") %>%
+  # dm_set_key("alces_alces_distribution", "alces_alces_distribution_id") %>%
+  # dm_set_key("odocoileus_virginianus_distribution", "odocoileus_virginianus_distribution_id") %>%
+  # dm_set_key("odocoileus_hemionus_distribution", "odocoileus_hemionus_distribution_id") %>%
+  # dm_set_key("species_n_distribution", "species_n_distribution_id")
+  
 
 
 ## Adds references defined with logical expressions from data frames
 dm_f <- dm_f %>%
   dm_add_references(
-    WolfDiet$study_id == DietStudy$id,
-    WolfDiet$site_id  == SiteCharacteristic$id,
-    DietStudy$source == source$id,
-    DietStudy$analytical_method == analytical_method$id,
-    DietStudy$identification_method == identification_method$id,
-    DietStudy$temporal_scale == temporal_scale$id,
-    DietStudy$type_study == type_study$id,
-    SiteCharacteristic$wolf_population == wolf_population$id,
-    SiteCharacteristic$altitude_range == altitude_range$id,
-    SiteCharacteristic$biome == biome$id,
-    SiteCharacteristic$climate == climate$id
+    wolfdiet$diet_analysis_id == diet_analysis$diet_analysis_id,
+    wolfdiet$site_id  == site$site_id,
+    wolfdiet$reference_id == reference$reference_id,
+    diet_analysis$source_id == lu_source$source_id,
+    diet_analysis$analytical_method_id == lu_analytical_method$analytical_method_id,
+    diet_analysis$identification_method_id == lu_identification_method$identification_method_id,
+    diet_analysis$temporal_scale_id == lu_temporal_scale$temporal_scale_id,
+    diet_analysis$type_study_id == lu_type_study$type_study_id,
+    site$wolf_population_id == lu_wolf_population$wolf_population_id,
+    site$altitude_range_id == lu_altitude_range$altitude_range_id,
+    site$biome_id == lu_biome$biome_id,
+    site$climate_id == lu_climate$climate_id,
+    reference$type_study_id == lu_type_study$type_study_id
   )
 
 
 ## Set tables' display in a data model
 display_col <- list(
-  accent1 = c("WolfDiet"),
-  accent2 = c("DietStudy", "SiteCharacteristic"),
-  accent3 = c("source", "analytical_method", "identification_method", "temporal_scale",
-              "type_study", "wolf_population", "altitude_range", "biome", "climate")
+  accent1 = c("wolfdiet"),
+  accent2 = c("diet_analysis", "site", "reference"),
+  accent3 = c(
+    "lu_source",
+    "lu_analytical_method",
+    "lu_identification_method",
+    "lu_temporal_scale",
+    "lu_type_study",
+    "lu_wolf_population",
+    "lu_altitude_range",
+    "lu_biome",
+    "lu_climate")
+  # accent4 = c(
+  #   "world_countries",
+  #   "world_dem",
+  #   "world_biome",
+  #   "world_climate",
+  #   "world_human_settlment",
+  #   "world_human_footprint",
+  #   "canis_lupus_distribution",
+  #   "alces_alces_distribution",
+  #   "odocoileus_virginianus_distribution",
+  #   "odocoileus_hemionus_distribution",
+  #   "species_n_distribution"
+  # )
 )
 
 dm_f <- dm_set_display(dm_f, display_col)
+
+
+## Set table segment
+table_segments <- list(
+  main = c("wolfdiet", "diet_analysis", "site", "reference"),
+  lu_tables = c("lu_source",
+                "lu_analytical_method",
+                "lu_identification_method",
+                "lu_temporal_scale",
+                "lu_type_study",
+                "lu_wolf_population",
+                "lu_altitude_range",
+                "lu_biome",
+                "lu_climate")
+  # env_data = c("world_countries",
+  #              "world_dem",
+  #              "world_biome",
+  #              "world_climate",
+  #              "world_human_settlment",
+  #              "world_human_footprint",
+  #              "canis_lupus_distribution",
+  #              "alces_alces_distribution",
+  #              "odocoileus_virginianus_distribution",
+  #              "odocoileus_hemionus_distribution",
+  #              "species_n_distribution")
+)
+
+dm_f <- dm_set_segment(dm_f, table_segments)
 
 
 ## Create a graph object from data model object
