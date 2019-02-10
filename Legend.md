@@ -1,48 +1,58 @@
 **Preliminary** legend for each database table:
 
-Fact table with information on the diet 
+Fact table
 * [wolfdiet](#wolfdiet)
 
-Dimension table with information on the diet study
+Dimension tables
 * [diet_analysis](#diet_analysis)
 * [site](#site)
 * [reference](#reference)
 
-Look up table
-* [analytical_method](#analytical_method)
-* [identification_method](#identification_method)
-* [temporal_scale](#temporal_scale)
-* [type_study](#type_study)
-* [wolf_population](#wolf_population)
-* [altitude_range](#altitude_range)
-* [biome](#biome)
-* [climate](#climate)  
+Look up tables
+* [lu_source](#lu_source)
+* [lu_analytical_method](#lu_analytical_method)
+* [lu_identification_method](#lu_identification_method)
+* [lu_temporal_scale](#lu_temporal_scale)
+* [lu_type_study](#lu_type_study)
+* [lu_altitude_range](#lu_altitude_range)
+* [lu_wolf_population](#lu_wolf_population)
+
+Environmental, ecological, and socio-economic layers
+* [world_biome](#world_biome)
+* [world_climate](#world_climate)
+* [world_countries](#world_countries) 
+* [world_dem](#world_dem)
+* [world_human_footprint](#world_human_footprint)
+* [world_human_settlement](#world_human_settlement)
 
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
 ## wolfdiet
 ### Fact table with information on the diet  
 
-Name column | Key | Data types | Description
-:--- | :--- | :--- | :---
-`wolfdiet_id` | Primary, Foreign | integer | database identifier for the diet
-`diet_analysis_id` | Foreign | integer | database identifier for type of analysis used to calculate the diet
-`site_id` | Foreign | integer | database identifier for the study site
-`reference_id` | Foreign | integer | database identifier for the reviewed study
-`alces_alces` | | double precision | percentage of use of Alces alces (Gray, 1821)
-`odocoileus_virginianus` | | double precision | percentage of use of Odocoileus virginianus (Zimmermann, 1780)
-`odocoileus_hemionus` | | double precision | percentage of use of Odocoileus hemionus (Rafinesque, 1817)
-... ||||
-`species_n` | | double precision | percentage of use of *scientific_name_species*  
-`total` | | double precision | sum of the percentages of use of each food item
-`insert_timestamp` | | timestamp with tz | date and time when the record was uploaded into the database		
-`update_timestamp` | | timestamp with tz | date and time when the record was updated (last time)
-`note` | | text | additional information
-`responsible` | | character varying | responsible for filling up the information in the database  
+| Name column              | Key  | Data types        | Description                                                    |
+| :------------------------| :----| :-----------------| :--------------------------------------------------------------|
+| `wolfdiet_id`            | P, F | integer           | DB identifier for the diet                                     |
+| `diet_analysis_id`       | F    | integer           | DB identifier for type of analysis used to calculate the diet  |
+| `site_id`                | F    | integer           | DB identifier for the study site                               |
+| `alces_alces`            |      | double precision  | percentage of use of Alces alces (Gray, 1821)                  |
+| `odocoileus_virginianus` |      | double precision  | percentage of use of Odocoileus virginianus (Zimmermann, 1780) |
+| `odocoileus_hemionus`    |      | double precision  | percentage of use of Odocoileus hemionus (Rafinesque, 1817)    |
+| ...                      |      |                   |                                                                |
+| `species_n`              |      | double precision  | percentage of use of *scientific_name_species*                 |
+| `total`                  |      | double precision  | sum of percentages of use of all food items                    |
+| `insert_timestamp`       |      | timestamp with tz | date and time when the record was uploaded into the database   |
+| `update_timestamp`       |      | timestamp with tz | date and time when the record was updated (last time)          |
+| `note`                   |      | text              | additional information                                         |
+| `responsible`            |      | character varying | responsible for filling up the information in the database     |
+| `reference_id`           | F    | integer           | DB identifier for the reviewed study                           |
+
+
+
 
 
 ## diet_analysis
-> Dimension table with information on the diet study  
+### Dimension table with information on the diet study  
 
 Name column | Key | Data types | Description
 :--- | :--- | :--- | :---
