@@ -17,13 +17,16 @@
 * [lu_altitude_range](#lu_altitude_range)
 * [lu_wolf_population](#lu_wolf_population)
 
-### Environmental, ecological, and socio-economic layers
+### Environmental, socio-economic and species distribution range layers
 * [world_biome](#world_biome)
 * [world_climate](#world_climate)
 * [world_countries](#world_countries) 
 * [world_dem](#world_dem)
 * [world_human_footprint](#world_human_footprint)
 * [world_human_settlement](#world_human_settlement)
+* [canis_lupus_distribution](#canis_lupus_distribution)
+* [alces_alces_distribution](#alces_alces_distribution)
+* [species_n](#species_n)
 
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
@@ -113,7 +116,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)        |
 | `note`                     |      | text              | additional information                                       |
 
-
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  
 
 # source
 > Dimension table with information on the source data for analysis 
