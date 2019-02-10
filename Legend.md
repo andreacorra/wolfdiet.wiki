@@ -1,8 +1,14 @@
 **Preliminary** legend for each database table:
-* [WolfDiet](#WolfDiet)
-* [DietStudy](#DietStudy)
-* [SiteCharacteristic](#SiteCharacteristic)
-* [source](#source)
+
+Fact table with information on the diet 
+* [wolfdiet](#wolfdiet)
+
+Dimension table with information on the diet study
+* [diet_analysis](#diet_analysis)
+* [site](#site)
+* [reference](#reference)
+
+Look up table
 * [analytical_method](#analytical_method)
 * [identification_method](#identification_method)
 * [temporal_scale](#temporal_scale)
@@ -14,30 +20,32 @@
 
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
-# WolfDiet 
-> Fact table with information on the diet  
+## wolfdiet
+### Fact table with information on the diet  
 
 Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-**study_id** | Primary, Foreign | integer | database identifier for the diet study 
-site_id | Foreign | integer | database identifier for the study site
-Alces_alces | | double precision | percentage of use of Alces alces (Gray, 1821)
-Odocoileus_virginianus | | double precision | percentage of use of Odocoileus virginianus (Zimmermann, 1780)
-Odocoileus_hemionus | | double precision | percentage of use of Odocoileus hemionus (Rafinesque, 1817)
+:--- | :--- | :--- | :---
+`wolfdiet_id` | Primary, Foreign | integer | database identifier for the diet
+`diet_analysis_id` | Foreign | integer | database identifier for type of analysis used to calculate the diet
+`site_id` | Foreign | integer | database identifier for the study site
+`reference_id` | Foreign | integer | database identifier for the reviewed study
+`alces_alces` | | double precision | percentage of use of Alces alces (Gray, 1821)
+`odocoileus_virginianus` | | double precision | percentage of use of Odocoileus virginianus (Zimmermann, 1780)
+`odocoileus_hemionus` | | double precision | percentage of use of Odocoileus hemionus (Rafinesque, 1817)
 ... ||||
-species_n | | double precision | percentage of use of *scientific_name_species*  
-total | | double precision | sum of the percentages of use of each food item
-insert_timestamp | | timestamp with tz | date and time when the record was uploaded into the database		
-update_timestamp | | timestamp with tz | date and time when the record was updated (last time)
-note | | text | additional information
-responsible | | character varying | responsible for filling up the information in the database  
+`species_n` | | double precision | percentage of use of *scientific_name_species*  
+`total` | | double precision | sum of the percentages of use of each food item
+`insert_timestamp` | | timestamp with tz | date and time when the record was uploaded into the database		
+`update_timestamp` | | timestamp with tz | date and time when the record was updated (last time)
+`note` | | text | additional information
+`responsible` | | character varying | responsible for filling up the information in the database  
 
 
-# DietStudy
+## diet_analysis
 > Dimension table with information on the diet study  
 
 Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
+:--- | :--- | :--- | :---
 id | Primary, Foreign | integer | database identifier for the diet study 
 source | Foreign | integer | database identifier for the source data for analysis
 analytical_method | Foreign | integer | database identifier for the analytical method
