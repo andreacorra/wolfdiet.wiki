@@ -85,27 +85,34 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `note`              |      | text              | additional information                                        |
 
 
-# SiteCharacteristic
-> Dimension table with information on the study site  
+## site
+### Dimension table with information on the study site  
 
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the study site
-study_area | | character varying | details about the location of study area
-latitude | | double precision | latitude of the study area centroid (EPSG 4326)
-longitude | | double precision | longitude of the study area centroid (EPSG 4326)
-geom_centroid | | geometry | geometry of the study area centroid (point)
-geom_area | | geometry | geometry of the study area (area)
-country | | character varying | country where the study was realized
-wolf_subspecies | | character varying | subspecies of Canis lupus 
-wolf_population | Foreign | integer | database identifier for the wolf population
-altitude_mean | | integer | average altitude in meters
-altitude_range | Foreign | integer | database identifier for the altitudinal range in meters
-biome | Foreign | integer | database identifier for the biome
-climate | Foreign | integer | database identifier for the climate
-insert_timestamp | | timestamp with tz | date and time when the record was uploaded into the database		
-update_timestamp | | timestamp with tz | date and time when the record was updated (last time)
-note | | text | additional information	
+| Name column                | Key  | Data types        | Description                                                  |
+| :--------------------------| :----| :-----------------| :------------------------------------------------------------|
+| `site_id`                  | P, F | integer           | DB identifier for the study site                             |
+| `world_country_id`         | F    | integer           | DB identifier for the country                                |
+| `wolf_population_id`       | F    | integer           | DB identifier for the wolf population                        |
+| `wolf_subspecies`          |      | character varying | subspecies of Canis lupus                                    |
+| `study_area`               |      | character varying | location of study area                                       |
+| `pack`                     |      | character varying | name of the wolf pack                                        |
+| `geom_centroid`            |      | geometry          | geometry of the study area centroid (point)                  |
+| `geom_area`                |      | geometry          | geometry of the study area (area)                            |
+| `latitude`                 |      | double precision  | latitude of the study area centroid (EPSG 4326)              |
+| `longitude`                |      | double precision  | longitude of the study area centroid (EPSG 4326)             |
+| `altitude_range_id`        | F    | integer           | DB identifier for the altitudinal range in meters            |
+| `world_dem`                | F    | integer           | altitude in meters                                           |
+| `world_biome_id`           | F    | integer           | DB identifier for the biome                                  |
+| `world_climate_id`         | F    | integer           | DB identifier for the climate                                |
+| `world_human_settlement`   | F    | integer           | Global Human Settlement Layer                                |
+| `world_human_footprint`    | F    | integer           | Global Human Footprint                                       |
+| `canis_lupus_distribution` | F    | integer           | distribution of Canis lupus by the IUCN Red List             |
+| `alces_alces_distribution` | F    | integer           | distribution of Alces alces by the IUCN Red List             |
+| `species_n_distribution`   | F    | integer           | distribution of _species n_ by the IUCN Red List             |
+| `insert_timestamp`         |      | timestamp with tz | date and time when the record was uploaded into the database |
+| `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)        |
+| `note`                     |      | text              | additional information                                       |
+
 
 
 # source
