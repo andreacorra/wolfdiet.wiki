@@ -3,7 +3,7 @@ The _preliminary_ structure of the database is visualized using the functions in
 ![ERD table](https://github.com/andreacorra/WolfDiet/blob/master/ERD_schema_large.png)  
 
 Hereafter, the script used to generate the entity relationship diagram (ERD) table:
-```r
+  ```r
 library(datamodelr)
 library(DiagrammeR)
 library(dplyr)
@@ -59,7 +59,7 @@ site <- data.frame(
   world_dem = NA,
   world_biome_id = NA,
   world_climate_id = NA,
-  world_human_settlment = NA,
+  world_human_settlement = NA,
   world_human_footprint = NA,
   canis_lupus_distribution = NA,
   alces_alces_distribution = NA,
@@ -151,13 +151,13 @@ world_climate <- data.frame( # definition of columns to do
 
 world_human_settlement <- data.frame( # definition of columns to do
   world_human_settlement = NA,
-  geom = NA,
+  rast = NA,
   filename = NA
 )
 
 world_human_footprint <- data.frame( # definition of columns to do
   world_human_footprint = NA,
-  geom = NA,
+  rast = NA,
   filename = NA
 )
 
@@ -249,7 +249,7 @@ dm_f <- dm_f %>%
     site$world_dem == world_dem$world_dem,
     site$world_biome_id == world_biome$world_biome_id,
     site$world_climate_id == world_climate$world_climate_id,
-    site$world_human_settlement == world_human_settlement$world_human_settlment,
+    site$world_human_settlement == world_human_settlement$world_human_settlement,
     site$world_human_footprint == world_human_footprint$world_human_footprint,
     site$canis_lupus_distribution == canis_lupus_distribution$canis_lupus_distribution,
     site$alces_alces_distribution == alces_alces_distribution$alces_alces_distribution,
@@ -270,7 +270,7 @@ display_col <- list(
     "lu_type_study",
     "lu_wolf_population",
     "lu_altitude_range"
-    ),
+  ),
   accent4 = c(
     "world_countries",
     "world_dem",
@@ -297,7 +297,7 @@ table_segments <- list(
                 "lu_type_study",
                 "lu_wolf_population",
                 "lu_altitude_range"
-                ),
+  ),
   env_data = c("world_countries",
                "world_dem",
                "world_biome",
