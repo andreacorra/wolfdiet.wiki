@@ -28,7 +28,7 @@ Environmental, ecological, and socio-economic layers
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
 
 ## wolfdiet
-### Fact table with information on the diet  
+### Fact table with information on the diet  ([up](https://github.com/andreacorra/WolfDiet/wiki/Legend))
 
 | Name column              | Key  | Data types        | Description                                                    |
 | :------------------------| :----| :-----------------| :--------------------------------------------------------------|
