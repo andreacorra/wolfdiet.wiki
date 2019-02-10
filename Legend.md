@@ -51,38 +51,38 @@ For the complete structure of the database, click [here](https://github.com/andr
 ## diet_analysis
 ### Dimension table with information on analysis used to calculate the diet  
 
-| Name column              | Key  | Data types        | Description                                                   |
-|  :-----------------------|  :---|  :----------------|  :------------------------------------------------------------|
-| diet_analysis_id         | P, F | integer           | DB identifier for type of analysis used to calculate the diet |
-| source_id                | F    | integer           | DB identifier for type of samples used in the analyses        |
-| analytical_method_id     | F    | integer           | DB identifier for the analytical method                       |
-| identification_method_id | F    | integer           | DB identifier for the identification method                   |
-| temporal_scale_id        | F    | integer           | DB identifier for the temporal scale                          |
-| sample_size              |      | integer           | total number of samples analysed in the study                 |
-| surface_area             |      | integer           | surface of the study area (in km2)                            |
-| sampling_period          |      | character varying | sampling duration                                             |
-| time_series              |      | integer           | number of intervals (seasons or years) in the diet analysis   |
-| spatial_effort           |      | double precision  | density of samples collected in the study area                |
-| temporal_effort          |      | double precision  | average number of samples per interval                        |
-| insert_timestamp         |      | timestamp with tz | date and time when the record was uploaded into the database  |
-| update_timestamp         |      | timestamp with tz | date and time when the record was updated (last time)         |
-| note                     |      | text              | additional information                                        |
+| Name column                | Key  | Data types        | Description                                                   |
+|  :-------------------------|  :---|  :----------------|  :------------------------------------------------------------|
+| `diet_analysis_id`         | P, F | integer           | DB identifier for type of analysis used to calculate the diet |
+| `source_id`                | F    | integer           | DB identifier for type of samples used in the analyses        |
+| `analytical_method_id`     | F    | integer           | DB identifier for the analytical method                       |
+| `identification_method_id` | F    | integer           | DB identifier for the identification method                   |
+| `temporal_scale_id`        | F    | integer           | DB identifier for the temporal scale                          |
+| `sample_size`              |      | integer           | total number of samples analysed in the study                 |
+| `surface_area`             |      | integer           | surface of the study area (in km2)                            |
+| `sampling_period`          |      | character varying | sampling duration                                             |
+| `time_series`              |      | integer           | number of intervals (seasons or years) in the diet analysis   |
+| `spatial_effort`           |      | double precision  | density of samples collected in the study area                |
+| `temporal_effort`          |      | double precision  | average number of samples per interval                        |
+| `insert_timestamp`         |      | timestamp with tz | date and time when the record was uploaded into the database  |
+| `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)         |
+| `note`                     |      | text              | additional information                                        |
 
 
 ## reference
 ### Dimension table with information on the reviewed study
 
-| Name column         | Key  | Data types        | Description                                                  |
-|  :------------------|  :---|  :----------------|  :-----------------------------------------------------------|
-| `reference_id`      | P, F | integer           | DB identifier for the reviewed study                         |
-| `publication_year`  |      | integer           | year of publication                                          |
-| `type_study_id`     | F    | integer           | DB identifier for the type of study performed                |
-| `original_language` |      | character varying | original language                                            |
-| `doi`               |      | text              | Digital Object Identifier                                    |
-| `link`              |      | text              | link to the article                                          |
-| insert_timestamp    |      | timestamp with tz | date and time when the record was uploaded into the database |
-| update_timestamp    |      | timestamp with tz | date and time when the record was updated (last time)        |
-| note                |      | text              | additional information                                       |
+| Name column         | Key  | Data types        | Description                                                   |
+|  :------------------|  :---|  :----------------|  :------------------------------------------------------------|
+| `reference_id`      | P, F | integer           | DB identifier for the reviewed study                          |
+| `publication_year`  |      | integer           | year of publication                                           |
+| `type_study_id`     | F    | integer           | DB identifier for the type of study performed                 |
+| `original_language` |      | character varying | original language of the study                                |
+| `doi`               |      | text              | Digital Object Identifier                                     |
+| `link`              |      | text              | link to the article                                           |
+| `insert_timestamp`  |      | timestamp with tz | date and time when the record was uploaded into the database  |
+| `update_timestamp`  |      | timestamp with tz | date and time when the record was updated (last time)         |
+| `note`              |      | text              | additional information                                        |
 
 
 # SiteCharacteristic
