@@ -28,7 +28,8 @@
 * [alces_alces_distribution](#alces_alces_distribution)
 * [species_n](#species_n)
 
-For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure)
+For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure).  
+**EXTRA**: To format the Markdown tables for easier reading, I have used this incredibly useful [source](https://github.com/alanwsmith/markdown_table_formatter) through this fantastic web [interface](http://markdowntable.com/).
 
 ## wolfdiet
 ### Fact table with information on the diet
