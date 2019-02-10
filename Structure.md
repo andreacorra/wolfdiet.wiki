@@ -56,16 +56,14 @@ site <- data.frame(
   latitude = NA,
   longitude = NA,
   altitude_range_id = NA,
-  world_dem_id = NA,
+  world_dem = NA,
   world_biome_id = NA,
   world_climate_id = NA,
-  world_human_settlment_id = NA,
-  world_human_footprint_id = NA,
-  canis_lupus_distribution_id = NA,
-  alces_alces_distribution_id = NA,
-  odocoileus_virginianus_distribution_id = NA,
-  odocoileus_hemionus_distribution_id = NA,
-  species_n_distribution_id = NA,
+  world_human_settlment = NA,
+  world_human_footprint = NA,
+  canis_lupus_distribution = NA,
+  alces_alces_distribution = NA,
+  species_n_distribution = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
   note = NA
@@ -119,7 +117,7 @@ lu_altitude_range <- data.frame(
   altitude_range_description = NA
 )
 
-## Environmental and species range tables // env_data
+## Environmental, socio-economic and species range tables // env_data
 world_countries <- data.frame( # definition of columns to do
   world_countries_id = NA,
   world_countries_description = NA,
@@ -130,7 +128,7 @@ world_countries <- data.frame( # definition of columns to do
 )
 
 world_dem <- data.frame( # definition of columns to do
-  world_dem_id = NA,
+  world_dem = NA,
   rast = NA,
   filename = NA
 )
@@ -151,46 +149,32 @@ world_climate <- data.frame( # definition of columns to do
   filename = NA
 )
 
-world_human_settlment <- data.frame( # definition of columns to do
-  world_human_settlment_id = NA,
-  world_human_settlment_description = NA,
+world_human_settlement <- data.frame( # definition of columns to do
+  world_human_settlement = NA,
   geom = NA,
   filename = NA
 )
 
 world_human_footprint <- data.frame( # definition of columns to do
-  world_human_footprint_id = NA,
-  world_human_footprint_description = NA,
+  world_human_footprint = NA,
   geom = NA,
   filename = NA
 )
 
 canis_lupus_distribution <- data.frame( # definition of columns to do
-  canis_lupus_distribution_id = NA,
+  canis_lupus_distribution = NA,
   rast = NA,
   filename = NA
 )
 
 alces_alces_distribution <- data.frame( # definition of columns to do
-  alces_alces_distribution_id = NA,
-  rast = NA,
-  filename = NA
-)
-
-odocoileus_virginianus_distribution <- data.frame( # definition of columns to do
-  odocoileus_virginianus_distribution_id = NA,
-  rast = NA,
-  filename = NA
-)
-
-odocoileus_hemionus_distribution <- data.frame( # definition of columns to do
-  odocoileus_hemionus_distribution_id = NA,
+  alces_alces_distribution = NA,
   rast = NA,
   filename = NA
 )
 
 species_n_distribution <- data.frame( # definition of columns to do
-  species_n_distribution_id = NA,
+  species_n_distribution = NA,
   rast = NA,
   filename = NA
 )
@@ -215,12 +199,10 @@ dm_f <- dm_from_data_frames(
   world_dem,
   world_biome,
   world_climate,
-  world_human_settlment,
+  world_human_settlement,
   world_human_footprint,
   canis_lupus_distribution,
   alces_alces_distribution,
-  odocoileus_virginianus_distribution,
-  odocoileus_hemionus_distribution,
   species_n_distribution
 )
 
@@ -239,16 +221,14 @@ dm_f <- dm_f %>%
   dm_set_key("lu_wolf_population", "wolf_population_id") %>%
   dm_set_key("lu_altitude_range", "altitude_range_id") %>%
   dm_set_key("world_countries", "world_countries_id") %>%
-  dm_set_key("world_dem", "world_dem_id") %>%
+  dm_set_key("world_dem", "world_dem") %>%
   dm_set_key("world_biome", "world_biome_id") %>%
   dm_set_key("world_climate", "world_climate_id") %>%
-  dm_set_key("world_human_settlment", "world_human_settlment_id") %>%
-  dm_set_key("world_human_footprint", "world_human_footprint_id") %>%
-  dm_set_key("canis_lupus_distribution", "canis_lupus_distribution_id") %>%
-  dm_set_key("alces_alces_distribution", "alces_alces_distribution_id") %>%
-  dm_set_key("odocoileus_virginianus_distribution", "odocoileus_virginianus_distribution_id") %>%
-  dm_set_key("odocoileus_hemionus_distribution", "odocoileus_hemionus_distribution_id") %>%
-  dm_set_key("species_n_distribution", "species_n_distribution_id")
+  dm_set_key("world_human_settlement", "world_human_settlement") %>%
+  dm_set_key("world_human_footprint", "world_human_footprint") %>%
+  dm_set_key("canis_lupus_distribution", "canis_lupus_distribution") %>%
+  dm_set_key("alces_alces_distribution", "alces_alces_distribution") %>%
+  dm_set_key("species_n_distribution", "species_n_distribution")
 
 
 
@@ -266,16 +246,14 @@ dm_f <- dm_f %>%
     site$wolf_population_id == lu_wolf_population$wolf_population_id,
     site$altitude_range_id == lu_altitude_range$altitude_range_id,
     site$world_countries_id == world_countries$world_countries_id,
-    site$world_dem_id == world_dem$world_dem_id,
+    site$world_dem == world_dem$world_dem,
     site$world_biome_id == world_biome$world_biome_id,
     site$world_climate_id == world_climate$world_climate_id,
-    site$world_human_settlment_id == world_human_settlment$world_human_settlment_id,
-    site$world_human_footprint_id == world_human_footprint$world_human_footprint_id,
-    site$canis_lupus_distribution_id == canis_lupus_distribution$canis_lupus_distribution_id,
-    site$alces_alces_distribution_id == alces_alces_distribution$alces_alces_distribution_id,
-    site$odocoileus_virginianus_distribution_id == odocoileus_virginianus_distribution$odocoileus_virginianus_distribution_id,
-    site$odocoileus_hemionus_distribution_id == odocoileus_hemionus_distribution$odocoileus_hemionus_distribution_id,
-    site$species_n_distribution_id == species_n_distribution$species_n_distribution_id,
+    site$world_human_settlement == world_human_settlement$world_human_settlment,
+    site$world_human_footprint == world_human_footprint$world_human_footprint,
+    site$canis_lupus_distribution == canis_lupus_distribution$canis_lupus_distribution,
+    site$alces_alces_distribution == alces_alces_distribution$alces_alces_distribution,
+    site$species_n_distribution == species_n_distribution$species_n_distribution,
     reference$type_study_id == lu_type_study$type_study_id
   )
 
@@ -298,12 +276,10 @@ display_col <- list(
     "world_dem",
     "world_biome",
     "world_climate",
-    "world_human_settlment",
+    "world_human_settlement",
     "world_human_footprint",
     "canis_lupus_distribution",
     "alces_alces_distribution",
-    "odocoileus_virginianus_distribution",
-    "odocoileus_hemionus_distribution",
     "species_n_distribution"
   )
 )
@@ -326,12 +302,10 @@ table_segments <- list(
                "world_dem",
                "world_biome",
                "world_climate",
-               "world_human_settlment",
+               "world_human_settlement",
                "world_human_footprint",
                "canis_lupus_distribution",
                "alces_alces_distribution",
-               "odocoileus_virginianus_distribution",
-               "odocoileus_hemionus_distribution",
                "species_n_distribution")
 )
 
