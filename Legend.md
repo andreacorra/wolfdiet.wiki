@@ -117,46 +117,77 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)        |
 | `note`                     |      | text              | additional information                                       |
 
-# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #  
 
-# source
-> Dimension table with information on the source data for analysis 
+## lu_source
+### Dimension table with information on the type of samples used in the analyses
 
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the source data for analysis
-name | | character varying | name of the source data for analysis
-
-
-# analytical_method
-> Dimension table with information on the analytical method 
-
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the analytical method
-name | | character varying | name of the analytical method
+| Name column          | Key | Data types        | Description                                             |
+| :--------------------| :---| :-----------------| :-------------------------------------------------------|
+| `source_id`          | P   | integer           | DB identifier for type of samples used in the analyses  |
+| `source_description` |     | character varying | description of the type of samples used in the analyses |
 
 
-# identification_method
-> Dimension table with information on the analytical method 
+## lu_analytical_method
+### Dimension table with information on the analytical method 
 
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the identification method
-name | | character varying | name of the identification method
-
-
-# temporal_scale
-> Dimension table with information on the temporal scale
-
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the temporal scale
-name | | character varying | name of the temporal scale
+| Name column                     | Key | Data types        | Description                             |
+| :-------------------------------| :---| :-----------------| :---------------------------------------|
+| `analytical_method_id`          | P   | integer           | DB identifier for the analytical method |
+| `analytical_method_description` |     | character varying | description of the analytical method    |
 
 
-# wolf_population
-> Dimension table with information on the wolf population
+## lu_identification_method
+### Dimension table with information on the identification method
+
+| Name column                         | Key | Data types        | Description                                 |
+| :-----------------------------------| :---| :-----------------| :-------------------------------------------|
+| `identification_method_id`          | P   | integer           | DB identifier for the identification method |
+| `identification_method_description` |     | character varying | description of the identification method    |
+
+
+## lu_temporal_scale
+### Dimension table with information on the temporal scale
+
+| Name column                  | Key | Data types        | Description                          |
+| :----------------------------| :---| :-----------------| :------------------------------------|
+| `temporal_scale_id`          | P   | integer           | DB identifier for the temporal scale |
+| `temporal_scale_description` |     | character varying | description of the temporal scale    |
+
+
+## lu_type_study
+### Dimension table with the information on the type of study performed
+
+| Name column              | Key | Data types        | Description                                   |
+| :------------------------| :---| :-----------------| :---------------------------------------------|
+| `type_study_id`          | P   | integer           | DB identifier for the type of study performed |
+| `type_study_description` |     | character varying | description of the type of study performed    |
+
+
+## lu_wolf_population
+### Dimension table with information on the wolf population
+
+| Name column                   | Key | Data types        | Description                           |
+| :-----------------------------| :---| :-----------------| :-------------------------------------|
+| `wolf_population_id`          | P   | integer           | DB identifier for the wolf population |
+| `wolf_population_description` |     | character varying | description of the wolf population    |
+
+
+## world_countries
+### Dimension table with information on the country
+
+| Name column                   | Key | Data types        | Description                         |
+| :-----------------------------| :---| :-----------------| :-----------------------------------|
+| `world_countries_id`          | P   | integer           | DB identifier for the country       |
+| `world_countries_description` |     | character varying | description of the country          |
+| `iso`                         |     | integer           | ISO code for the country            |
+| `continent`                   |     | character varying | description of the continent        |
+| `geom`                        |     | geometry          | geometry of the country (area)      |
+| `filename`                    |     | text              | identifying name given to the layer |
+
+
+
+
+
 
 Name column | Key | Data types | Description
 ----------- | --- | ---------- | -----------
