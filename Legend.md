@@ -128,7 +128,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 
 ## lu_analytical_method
-### Dimension table with information on the analytical method 
+### Look up table with information on the analytical method 
 
 | Name column                     | Key | Data types        | Description                             |
 | :-------------------------------| :---| :-----------------| :---------------------------------------|
@@ -137,7 +137,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 
 ## lu_identification_method
-### Dimension table with information on the identification method
+### Look up table with information on the identification method
 
 | Name column                         | Key | Data types        | Description                                 |
 | :-----------------------------------| :---| :-----------------| :-------------------------------------------|
@@ -146,7 +146,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 
 ## lu_temporal_scale
-### Dimension table with information on the temporal scale
+### Look up table with information on the temporal scale
 
 | Name column                  | Key | Data types        | Description                          |
 | :----------------------------| :---| :-----------------| :------------------------------------|
@@ -155,16 +155,16 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 
 ## lu_type_study
-### Dimension table with the information on the type of study performed
+### Look up table with the information on the type of study performed
 
 | Name column              | Key | Data types        | Description                                   |
 | :------------------------| :---| :-----------------| :---------------------------------------------|
 | `type_study_id`          | P   | integer           | DB identifier for the type of study performed |
-| `type_study_description` |     | character varying | description of the type of study performed    |
+| `type_study_description` |     | character varying | description of type of study performed (scientific paper, thesis, etc)   |
 
 
 ## lu_wolf_population
-### Dimension table with information on the wolf population
+### Look up table with information on the wolf population
 
 | Name column                   | Key | Data types        | Description                           |
 | :-----------------------------| :---| :-----------------| :-------------------------------------|
@@ -172,8 +172,17 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `wolf_population_description` |     | character varying | description of the wolf population    |
 
 
+## lu_altitude_range
+### Look up table with information on the altitudinal range
+
+| Name column                  | Key | Data types        | Description                                       |
+| :----------------------------| :---| :-----------------| :-------------------------------------------------|
+| `altitude_range_id`          | P   | integer           | DB identifier for the altitudinal range in meters |
+| `altitude_range_description` |     | character varying | description of the altitudinal range in meters    |
+
+
 ## world_countries
-### Dimension table with information on the country
+### Geographic layer of the world's country
 
 | Name column                   | Key | Data types        | Description                         |
 | :-----------------------------| :---| :-----------------| :-----------------------------------|
@@ -185,47 +194,84 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `filename`                    |     | text              | identifying name given to the layer |
 
 
+## world_dem
+### Geographic layer of the world's Digital elevation model
+
+| Name column | Key | Data types | Description                         |
+| :-----------| :---| :----------| :-----------------------------------|
+| `world_dem` | P   | integer    | altitude in meters                  |
+| `rast`      |     | raster     | raster file                         |
+| `filename`  |     | text       | identifying name given to the layer |
 
 
+## world_biome_id
+### Geographic layer of the biome
+
+| Name column               | Key | Data types        | Description                                             |
+| :-------------------------| :---| :-----------------| :-------------------------------------------------------|
+| `world_biome_id`          | P   | integer           | DB identifier for the biome                             |
+| `world_biome_description` |     | character varying | name of the biome (derived from Terrestrial Ecoregions) |
+| `eco_code`                |     | integer           | Ecoregion Code as defined by WWF                        |
+| `geom`                    |     | geometry          | geometry of the biome (area)                            |
+| `filename`                |     | text              | identifying name given to the layer                     |
 
 
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the wolf population
-name | | character varying | name of the wolf population
+## world_climate_id
+### Geographic layer of the climate
+| Name column                 | Key | Data types        | Description                         |
+| :---------------------------| :---| :-----------------| :-----------------------------------|
+| `world_climate_id`          | P   | integer           | DB identifier for the climate       |
+| `world_climate_description` |     | character varying | name of the climate type            |
+| `keppen_code`               |     | integer           | Köppen climate classification       |
+| `geom`                      |     | geometry          | geometry of the climate (area)      |
+| `filename`                  |     | text              | identifying name given to the layer |
 
 
-# biome
-> Dimension table with information on the biome
+## world_human_settlement
+### Geographic layer of the world's human settlement
 
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the biome
-name | | character varying | name of the biome (derived from Terrestrial Ecoregions map)
-
-
-# altitude_range
-> Dimension table with information on the altitudinal range
-
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the altitudinal range
-name | | character varying | name of the altitudinal range
+| Name column              | Key | Data types | Description                         |
+| :------------------------| :---| :----------| :-----------------------------------|
+| `world_human_settlement` | P   | integer    | Global Human Settlement             |
+| `rast`                   |     | raster     | raster file                         |
+| `filename`               |     | text       | identifying name given to the layer |
 
 
-# climate
-> Dimension table with information on the climate
+## world_human_footprint
+### Geographic layer of the world's human footprint index
 
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the climate
-name | | character varying | name of the climate category (derived from Koppen climate map)
+| Name column              | Key | Data types | Description                         |
+| :------------------------| :---| :----------| :-----------------------------------|
+| `world_human_footprint`  | P   | integer    | Global Human Footprint              |
+| `rast`                   |     | raster     | raster file                         |
+| `filename`               |     | text       | identifying name given to the layer |
 
 
-# type_study
-Dimension table with information on the type of study performed
+## canis_lupus_distribution
+### Geographic layer of the world's Canis lupus distribution
 
-Name column | Key | Data types | Description
------------ | --- | ---------- | -----------
-id | Primary, Foreign | integer | database identifier for the type of study performed 
-name | | character varying | name of the type of study performed (scientific paper, thesis, etc)
+| Name column                 | Key | Data types | Description                                      |
+| :---------------------------| :---| :----------| :------------------------------------------------|
+| `canis_lupus_distribution`  | P   | integer    | distribution of Canis lupus by the IUCN Red List |
+| `rast`                      |     | raster     | raster file                                      |
+| `filename`                  |     | text       | identifying name given to the layer              |
+
+
+## alces_alces_distribution
+### Geographic layer of the world's Alces alces distribution
+
+| Name column                 | Key | Data types | Description                                      |
+| :---------------------------| :---| :----------| :------------------------------------------------|
+| `alces_alces_distribution`  | P   | integer    | distribution of Alces alces by the IUCN Red List |
+| `rast`                      |     | raster     | raster file                                      |
+| `filename`                  |     | text       | identifying name given to the layer              |
+
+
+## species_n_distribution
+### Geographic layer of the world's n species distribution
+
+| Name column                 | Key | Data types | Description                                      |
+| :---------------------------| :---| :----------| :------------------------------------------------|
+| `species_n_distribution`    | P   | integer    | distribution of _species n_ by the IUCN Red List |
+| `rast`                      |     | raster     | raster file                                      |
+| `filename`                  |     | text       | identifying name given to the layer              |
