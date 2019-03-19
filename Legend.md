@@ -210,7 +210,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | Name column               | Key | Data types        | Description                                             |
 | :-------------------------| :---| :-----------------| :-------------------------------------------------------|
 | `world_biome_id`          | P   | integer           | DB identifier for the biome                             |
-| `world_biome_description` |     | character varying | name of the biome (derived from Terrestrial Ecoregions) |
+| `world_biome_description` |     | character varying | description of the biome (from Terrestrial Ecoregions)  |
 | `eco_code`                |     | integer           | Ecoregion Code as defined by WWF                        |
 | `geom`                    |     | geometry          | geometry of the biome (area)                            |
 | `filename`                |     | text              | identifying name given to the layer                     |
@@ -221,7 +221,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | Name column                 | Key | Data types        | Description                         |
 | :---------------------------| :---| :-----------------| :-----------------------------------|
 | `world_climate_id`          | P   | integer           | DB identifier for the climate       |
-| `world_climate_description` |     | character varying | name of the climate type            |
+| `world_climate_description` |     | character varying | description of the climate type     |
 | `keppen_code`               |     | integer           | Köppen climate classification       |
 | `geom`                      |     | geometry          | geometry of the climate (area)      |
 | `filename`                  |     | text              | identifying name given to the layer |
