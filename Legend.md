@@ -17,16 +17,20 @@
 * [lu_altitude_range](#lu_altitude_range)
 * [lu_wolf_population](#lu_wolf_population)
 
-### Environmental, socio-economic and species distribution range layers
+### Environmental and socio-economic layers
 * [world_biome](#world_biome)
 * [world_climate](#world_climate)
 * [world_countries](#world_countries) 
 * [world_dem](#world_dem)
 * [world_human_footprint](#world_human_footprint)
 * [world_human_settlement](#world_human_settlement)
+
+### species data and distribution range layers
 * [canis_lupus_distribution](#canis_lupus_distribution)
 * [alces_alces_distribution](#alces_alces_distribution)
 * [species_n_distribution](#species_n_distribution)
+* [wolf_weights](#wolf_weights)
+* [species_weights](#species_weights)
 
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure).  
 **EXTRA**: To format the Markdown tables for easier reading, I have used this useful [source](https://github.com/alanwsmith/markdown_table_formatter) through this very handy web [interface](http://markdowntable.com/).
@@ -61,6 +65,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `source_id`                | F    | integer           | DB identifier for type of samples used in the analyses        |
 | `analytical_method_id`     | F    | integer           | DB identifier for the analytical method                       |
 | `identification_method_id` | F    | integer           | DB identifier for the identification method                   |
+| `derived_diet`             |      | Boolean           | if TRUE, diet calculated using raw data in the article        |
 | `temporal_scale_id`        | F    | integer           | DB identifier for the temporal scale                          |
 | `sample_size`              |      | integer           | total number of samples analysed in the study                 |
 | `surface_area`             |      | integer           | surface of the study area (in km2)                            |
@@ -68,6 +73,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `time_series`              |      | integer           | number of intervals (seasons or years) in the diet analysis   |
 | `spatial_effort`           |      | double precision  | density of samples collected in the study area                |
 | `temporal_effort`          |      | double precision  | average number of samples per interval                        |
+| `total_effort`             |      | integer           | number of months in which the sampling was carried out        |
 | `insert_timestamp`         |      | timestamp with tz | date and time when the record was uploaded into the database  |
 | `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)         |
 | `note`                     |      | text              | additional information                                        |
@@ -97,7 +103,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `site_id`                  | P, F | integer           | DB identifier for the study site                             |
 | `world_country_id`         | F    | integer           | DB identifier for the country                                |
 | `wolf_population_id`       | F    | integer           | DB identifier for the wolf population                        |
-| `wolf_subspecies`          |      | character varying | subspecies of Canis lupus                                    |
+| `wolf_subspecies`          | F    | character varying | subspecies of Canis lupus                                    |
 | `study_area`               |      | character varying | location of study area                                       |
 | `pack`                     |      | character varying | name of the wolf pack                                        |
 | `geom_centroid`            |      | geometry          | geometry of the study area centroid (point)                  |
@@ -275,3 +281,22 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `species_n_distribution`    | P   | integer    | distribution of _species n_ by the IUCN Red List |
 | `rast`                      |     | raster     | raster file                                      |
 | `filename`                  |     | text       | identifying name given to the layer              |
+
+
+## wolf_weights
+### Average adult body sizes of wolf subspecies 
+
+| Name column                 | Key | Data types        | Description                               |
+| :---------------------------| :---| :-----------------| :-----------------------------------------|
+| `wolf_subspecies`           | P   | character varying | subspecies of Canis lupus                 |
+| `average_weight`            |     | integer           | average adult body sizes                  |
+
+
+## species_weights
+### Average adult body sizes of wolf subspecies 
+
+| Name column                 | Key | Data types        | Description                               |
+| :---------------------------| :---| :-----------------| :-----------------------------------------|
+| `species`                   | P   | character varying | species name                              |
+| `common_name`               |     | character varying | common name                               |
+| `average_weight`            |     | integer           | average adult body sizes                  |
