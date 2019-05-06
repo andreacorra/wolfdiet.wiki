@@ -18,8 +18,8 @@
 * [lu_wolf_population](#lu_wolf_population)
 
 ### Environmental and socio-economic layers
-* [world_biome_id](#world_biome)
-* [world_climate_id](#world_climate)
+* [world_biome](#world_biome)
+* [world_climate](#world_climate)
 * [world_countries](#world_countries) 
 * [world_dem](#world_dem)
 * [world_human_footprint](#world_human_footprint)
@@ -210,7 +210,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `filename`  |     | text       | identifying name given to the layer |
 
 
-## world_biome_id
+## world_biome
 ### Geographic layer of the biome
 
 | Name column               | Key | Data types        | Description                                             |
@@ -222,7 +222,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `filename`                |     | text              | identifying name given to the layer                     |
 
 
-## world_climate_id
+## world_climate
 ### Geographic layer of the climate
 | Name column                 | Key | Data types        | Description                         |
 | :---------------------------| :---| :-----------------| :-----------------------------------|
