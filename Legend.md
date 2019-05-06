@@ -125,7 +125,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 
 ## lu_source
-### Dimension table with information on the type of samples used in the analyses
+### Look up table with information on the type of samples used in the analyses
 
 | Name column          | Key | Data types        | Description                                             |
 | :--------------------| :---| :-----------------| :-------------------------------------------------------|
