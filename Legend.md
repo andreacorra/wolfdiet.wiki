@@ -18,8 +18,8 @@
 * [lu_wolf_population](#lu_wolf_population)
 
 ### Environmental and socio-economic layers
-* [world_biome](#world_biome)
-* [world_climate](#world_climate)
+* [world_biome_id](#world_biome)
+* [world_climate_id](#world_climate)
 * [world_countries](#world_countries) 
 * [world_dem](#world_dem)
 * [world_human_footprint](#world_human_footprint)
