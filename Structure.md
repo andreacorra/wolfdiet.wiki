@@ -21,7 +21,7 @@ wolfdiet <- data.frame(
   total = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
-  note = NA,
+  notes = NA,
   responsible = NA,
   reference_id = NA
 )
@@ -41,7 +41,7 @@ diet_analysis <- data.frame(
   temporal_effort = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
-  note = NA
+  notes = NA
 )
 
 site <- data.frame(
@@ -66,7 +66,7 @@ site <- data.frame(
   species_n_distribution = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
-  note = NA
+  notes = NA
 )
 
 reference <- data.frame(
@@ -78,7 +78,7 @@ reference <- data.frame(
   link = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
-  note = NA
+  notes = NA
 )
 
 ## Secondary dimension tables // look up table 
