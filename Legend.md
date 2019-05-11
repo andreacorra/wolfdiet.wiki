@@ -51,7 +51,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `total`                  |      | double precision  | sum of percentages of use of all food items                    |
 | `insert_timestamp`       |      | timestamp with tz | date and time when the record was uploaded into the database   |
 | `update_timestamp`       |      | timestamp with tz | date and time when the record was updated (last time)          |
-| `note`                   |      | text              | additional information                                         |
+| `notes`                  |      | text              | additional information                                         |
 | `responsible`            |      | character varying | responsible for filling up the information in the database     |
 | `reference_id`           | F    | integer           | DB identifier for the reviewed study                           |
 
@@ -76,7 +76,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `total_effort`             |      | integer           | number of months in which the sampling was carried out        |
 | `insert_timestamp`         |      | timestamp with tz | date and time when the record was uploaded into the database  |
 | `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)         |
-| `note`                     |      | text              | additional information                                        |
+| `notes`                    |      | text              | additional information                                        |
 
 
 ## reference
@@ -92,7 +92,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `link`              |      | text              | link to the article                                           |
 | `insert_timestamp`  |      | timestamp with tz | date and time when the record was uploaded into the database  |
 | `update_timestamp`  |      | timestamp with tz | date and time when the record was updated (last time)         |
-| `note`              |      | text              | additional information                                        |
+| `notes`             |      | text              | additional information                                        |
 
 
 ## site
@@ -121,7 +121,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `species_n_distribution`   | F    | integer           | distribution of _species n_ by the IUCN Red List             |
 | `insert_timestamp`         |      | timestamp with tz | date and time when the record was uploaded into the database |
 | `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)        |
-| `note`                     |      | text              | additional information                                       |
+| `notes`                    |      | text              | additional information                                       |
 
 
 ## lu_source
