@@ -25,7 +25,7 @@
 ### Environmental and socio-economic layers
 * [world_biome](#world_biome)
 * [world_climate](#world_climate)
-* [world_countries](#world_countries) 
+* [world_country](#world_country) 
 * [world_dem](#world_dem)
 * [world_human_footprint](#world_human_footprint)
 * [world_human_settlement](#world_human_settlement)
@@ -205,13 +205,13 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `altitude_range_description` |     | character varying | description of the altitudinal range in meters    |
 
 
-## world_countries
+## world_country
 ### Geographic layer of the world's country
 
 | Name column                   | Key | Data types        | Description                         |
 | :-----------------------------| :---| :-----------------| :-----------------------------------|
-| `world_countries_id`          | P   | integer           | DB identifier for the country       |
-| `world_countries_description` |     | character varying | description of the country          |
+| `world_country_id`            | P   | integer           | DB identifier for the country       |
+| `world_country_description`   |     | character varying | description of the country          |
 | `iso`                         |     | integer           | ISO code for the country            |
 | `continent`                   |     | character varying | description of the continent        |
 | `geom`                        |     | geometry          | geometry of the country (area)      |
