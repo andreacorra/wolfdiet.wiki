@@ -3,10 +3,13 @@
 ### Fact table
 * [wolfdiet](#wolfdiet)
 
+
 ### Dimension tables
 * [diet_analysis](#diet_analysis)
 * [reference](#reference)
 * [site](#site)
+* [diet_item](#diet_item)
+
 
 ### Look up tables
 * [lu_source](#lu_source)
@@ -16,6 +19,8 @@
 * [lu_type_study](#lu_type_study)
 * [lu_altitude_range](#lu_altitude_range)
 * [lu_wolf_population](#lu_wolf_population)
+* [lu_wolf_subspecies](#lu_lu_wolf_subspecies)
+
 
 ### Environmental and socio-economic layers
 * [world_biome](#world_biome)
@@ -25,13 +30,6 @@
 * [world_human_footprint](#world_human_footprint)
 * [world_human_settlement](#world_human_settlement)
 
-### species data and distribution range layers
-* [canis_lupus_distribution](#canis_lupus_distribution)
-* [alces_alces_distribution](#alces_alces_distribution)
-* [species_n_distribution](#species_n_distribution)
-* [wolf_weights](#wolf_weights)
-* [species_weights](#species_weights)
-
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure).  
 **EXTRA**: To format the Markdown tables for easier reading, I have used this useful [source](https://github.com/alanwsmith/markdown_table_formatter) through this very handy web [interface](http://markdowntable.com/).
 
@@ -40,15 +38,11 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 | Name column              | Key  | Data types        | Description                                                    |
 | :------------------------| :----| :-----------------| :--------------------------------------------------------------|
-| `wolfdiet_id`            | P, F | integer           | DB identifier for the diet                                     |
+| `wolfdiet_id`            | P    | integer           | DB identifier for the diet                                     |
 | `diet_analysis_id`       | F    | integer           | DB identifier for type of analysis used to calculate the diet  |
 | `site_id`                | F    | integer           | DB identifier for the study site                               |
-| `alces_alces`            |      | double precision  | percentage of use of Alces alces (Gray, 1821)                  |
-| `odocoileus_virginianus` |      | double precision  | percentage of use of Odocoileus virginianus (Zimmermann, 1780) |
-| `odocoileus_hemionus`    |      | double precision  | percentage of use of Odocoileus hemionus (Rafinesque, 1817)    |
-| ...                      |      |                   |                                                                |
-| `species_n`              |      | double precision  | percentage of use of *scientific_name_species*                 |
-| `total`                  |      | double precision  | sum of percentages of use of all food items                    |
+| `diet_item_id`           | F    | integer           | DB identifier for the diet item                                |
+| `diet_item_frequency`    |      | double precision  | frequency of given diet item                                   |
 | `insert_timestamp`       |      | timestamp with tz | date and time when the record was uploaded into the database   |
 | `update_timestamp`       |      | timestamp with tz | date and time when the record was updated (last time)          |
 | `notes`                  |      | text              | additional information                                         |
@@ -57,7 +51,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 
 ## diet_analysis
-### Dimension table with information on analysis used to calculate the diet  
+### Dimension table with information on the analysis used to calculate the diet  
 
 | Name column                | Key  | Data types        | Description                                                   |
 |  :-------------------------|  :---|  :----------------|  :------------------------------------------------------------|
@@ -65,8 +59,8 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `source_id`                | F    | integer           | DB identifier for type of samples used in the analyses        |
 | `analytical_method_id`     | F    | integer           | DB identifier for the analytical method                       |
 | `identification_method_id` | F    | integer           | DB identifier for the identification method                   |
-| `derived_diet`             |      | Boolean           | if TRUE, diet calculated using raw data in the article        |
 | `temporal_scale_id`        | F    | integer           | DB identifier for the temporal scale                          |
+| `derived_diet`             |      | Boolean           | if TRUE, diet calculated using raw data in the article        |
 | `sample_size`              |      | integer           | total number of samples analysed in the study                 |
 | `surface_area`             |      | integer           | surface of the study area (in km2)                            |
 | `sampling_period`          |      | character varying | sampling duration                                             |
@@ -103,7 +97,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `site_id`                  | P, F | integer           | DB identifier for the study site                             |
 | `world_country_id`         | F    | integer           | DB identifier for the country                                |
 | `wolf_population_id`       | F    | integer           | DB identifier for the wolf population                        |
-| `wolf_subspecies`          | F    | character varying | subspecies of Canis lupus                                    |
+| `wolf_subspecies_id`       | F    | integer           | DB identifier for the subspecies of Canis lupus              |
 | `study_area`               |      | character varying | location of study area                                       |
 | `pack`                     |      | character varying | name of the wolf pack                                        |
 | `geom_centroid`            |      | geometry          | geometry of the study area centroid (point)                  |
@@ -116,12 +110,26 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `world_climate_id`         | F    | integer           | DB identifier for the climate                                |
 | `world_human_settlement`   | F    | integer           | Global Human Settlement Layer                                |
 | `world_human_footprint`    | F    | integer           | Global Human Footprint                                       |
-| `canis_lupus_distribution` | F    | integer           | distribution of Canis lupus by the IUCN Red List             |
-| `alces_alces_distribution` | F    | integer           | distribution of Alces alces by the IUCN Red List             |
-| `species_n_distribution`   | F    | integer           | distribution of _species n_ by the IUCN Red List             |
 | `insert_timestamp`         |      | timestamp with tz | date and time when the record was uploaded into the database |
 | `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)        |
 | `notes`                    |      | text              | additional information                                       |
+
+
+## diet_item
+### Dimension table with information on the diet item 
+
+| Name column         | Key  | Data types        | Description                                                   |
+|  :------------------|  :---|  :----------------|  :------------------------------------------------------------|
+| `diet_item_id`      | P, F | integer           | DB identifier for the diet item                               |
+| `common_name`       |      | text              | common name of the diet item                                  |
+| `species_name`      |      | text              | species name (taxonomic classification)                       |
+| `distribution_geom` |      | geometry          | geometry of the species distribution range (based on iucn)    |
+| `iucn_status`       |      | text              | iucn red list assessment                                      |
+| `year_assessment`   |      | integer           | year of the iucn red list assessment                          |
+| `average_weigth`    |      | double precision  | average weight of the species                                 |
+| `insert_timestamp`  |      | timestamp with tz | date and time when the record was uploaded into the database  |
+| `update_timestamp`  |      | timestamp with tz | date and time when the record was updated (last time)         |
+| `notes`             |      | text              | additional information                                        |
 
 
 ## lu_source
@@ -129,7 +137,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 | Name column          | Key | Data types        | Description                                             |
 | :--------------------| :---| :-----------------| :-------------------------------------------------------|
-| `source_id`          | P   | integer           | DB identifier for type of samples used in the analyses  |
+| `source_id`          | P, F| integer           | DB identifier for type of samples used in the analyses  |
 | `source_description` |     | character varying | description of the type of samples used in the analyses |
 
 
@@ -138,7 +146,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 | Name column                     | Key | Data types        | Description                             |
 | :-------------------------------| :---| :-----------------| :---------------------------------------|
-| `analytical_method_id`          | P   | integer           | DB identifier for the analytical method |
+| `analytical_method_id`          | P, F| integer           | DB identifier for the analytical method |
 | `analytical_method_description` |     | character varying | description of the analytical method    |
 
 
@@ -147,7 +155,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 | Name column                         | Key | Data types        | Description                                 |
 | :-----------------------------------| :---| :-----------------| :-------------------------------------------|
-| `identification_method_id`          | P   | integer           | DB identifier for the identification method |
+| `identification_method_id`          | P, F| integer           | DB identifier for the identification method |
 | `identification_method_description` |     | character varying | description of the identification method    |
 
 
@@ -156,7 +164,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 | Name column                  | Key | Data types        | Description                          |
 | :----------------------------| :---| :-----------------| :------------------------------------|
-| `temporal_scale_id`          | P   | integer           | DB identifier for the temporal scale |
+| `temporal_scale_id`          | P, F| integer           | DB identifier for the temporal scale |
 | `temporal_scale_description` |     | character varying | description of the temporal scale    |
 
 
@@ -165,7 +173,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 | Name column              | Key | Data types        | Description                                   |
 | :------------------------| :---| :-----------------| :---------------------------------------------|
-| `type_study_id`          | P   | integer           | DB identifier for the type of study performed |
+| `type_study_id`          | P, F| integer           | DB identifier for the type of study performed |
 | `type_study_description` |     | character varying | description of type of study performed (scientific paper, thesis, etc)   |
 
 
@@ -174,8 +182,18 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 | Name column                   | Key | Data types        | Description                           |
 | :-----------------------------| :---| :-----------------| :-------------------------------------|
-| `wolf_population_id`          | P   | integer           | DB identifier for the wolf population |
+| `wolf_population_id`          | P, F| integer           | DB identifier for the wolf population |
 | `wolf_population_description` |     | character varying | description of the wolf population    |
+
+
+## lu_wolf_population
+### Look up table with information on the wolf subspecies
+
+| Name column                   | Key | Data types        | Description                           |
+| :-----------------------------| :---| :-----------------| :-------------------------------------|
+| `wolf_subspecies_id`          | P, F| integer           | DB identifier for the wolf subspecies |
+| `wolf_subspecies_description` |     | character varying | description of the wolf subspecies    |
+| `average_weight`              |     | integer           | average weight of the subspecies      |
 
 
 ## lu_altitude_range
@@ -183,7 +201,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 | Name column                  | Key | Data types        | Description                                       |
 | :----------------------------| :---| :-----------------| :-------------------------------------------------|
-| `altitude_range_id`          | P   | integer           | DB identifier for the altitudinal range in meters |
+| `altitude_range_id`          | P, F| integer           | DB identifier for the altitudinal range in meters |
 | `altitude_range_description` |     | character varying | description of the altitudinal range in meters    |
 
 
@@ -251,52 +269,3 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `world_human_footprint`  | P   | integer    | Global Human Footprint              |
 | `rast`                   |     | raster     | raster file                         |
 | `filename`               |     | text       | identifying name given to the layer |
-
-
-## canis_lupus_distribution
-### Geographic layer of the world's Canis lupus distribution
-
-| Name column                 | Key | Data types | Description                                      |
-| :---------------------------| :---| :----------| :------------------------------------------------|
-| `canis_lupus_distribution`  | P   | integer    | distribution of Canis lupus by the IUCN Red List |
-| `rast`                      |     | raster     | raster file                                      |
-| `filename`                  |     | text       | identifying name given to the layer              |
-
-
-## alces_alces_distribution
-### Geographic layer of the world's Alces alces distribution
-
-| Name column                 | Key | Data types | Description                                      |
-| :---------------------------| :---| :----------| :------------------------------------------------|
-| `alces_alces_distribution`  | P   | integer    | distribution of Alces alces by the IUCN Red List |
-| `rast`                      |     | raster     | raster file                                      |
-| `filename`                  |     | text       | identifying name given to the layer              |
-
-
-## species_n_distribution
-### Geographic layer of the world's n species distribution
-
-| Name column                 | Key | Data types | Description                                      |
-| :---------------------------| :---| :----------| :------------------------------------------------|
-| `species_n_distribution`    | P   | integer    | distribution of _species n_ by the IUCN Red List |
-| `rast`                      |     | raster     | raster file                                      |
-| `filename`                  |     | text       | identifying name given to the layer              |
-
-
-## wolf_weights
-### Average adult body sizes of wolf subspecies 
-
-| Name column                 | Key | Data types        | Description                               |
-| :---------------------------| :---| :-----------------| :-----------------------------------------|
-| `wolf_subspecies`           | P   | character varying | subspecies of Canis lupus                 |
-| `average_weight`            |     | integer           | average adult body sizes                  |
-
-
-## species_weights
-### Average adult body sizes of wolf subspecies 
-
-| Name column                 | Key | Data types        | Description                               |
-| :---------------------------| :---| :-----------------| :-----------------------------------------|
-| `species`                   | P   | character varying | species name                              |
-| `common_name`               |     | character varying | common name                               |
-| `average_weight`            |     | integer           | average adult body sizes                  |
