@@ -186,7 +186,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `wolf_population_description` |     | character varying | description of the wolf population    |
 
 
-## lu_wolf_population
+## lu_wolf_subspecies
 ### Look up table with information on the wolf subspecies
 
 | Name column                   | Key | Data types        | Description                           |
