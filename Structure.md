@@ -89,7 +89,7 @@ diet_item <- data.frame(
   average_weigth = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
-  note = NA
+  notes = NA
 )
 
 
