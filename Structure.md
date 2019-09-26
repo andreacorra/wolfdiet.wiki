@@ -15,11 +15,8 @@ wolfdiet <- data.frame(
   wolfdiet_id = NA,
   diet_analysis_id = NA,
   site_id = NA,
-  alces_alces = NA,
-  odocoileus_virginianus = NA,
-  odocoileus_hemionus = NA,
-  species_n = NA,
-  total = NA,
+  diet_item_id = NA,         ##
+  diet_item_frequency = NA,  ##
   insert_timestamp = NA,
   update_timestamp = NA,
   notes = NA,
@@ -49,9 +46,9 @@ site <- data.frame(
   site_id = NA,
   world_countries_id = NA,
   wolf_population_id = NA,
-  wolf_subspecies = NA,
+  wolf_subspecies_id = NA,
   study_area = NA,
-  pack = NA, ##NEW
+  pack = NA,
   geom_centroid = NA,
   geom_area = NA,
   latitude = NA,
@@ -62,9 +59,6 @@ site <- data.frame(
   world_climate_id = NA,
   world_human_settlement = NA,
   world_human_footprint = NA,
-  canis_lupus_distribution = NA,
-  alces_alces_distribution = NA,
-  species_n_distribution = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
   notes = NA
@@ -81,6 +75,22 @@ reference <- data.frame(
   update_timestamp = NA,
   notes = NA
 )
+
+
+diet_item <- data.frame(
+  diet_item_id = NA,
+  common_name = NA,
+  species_name = NA,
+  distribution_geom = NA,
+  iucn_status = NA,
+  year_assessment = NA,
+  average_weigth = NA,
+  insert_timestamp = NA,
+  update_timestamp = NA,
+  note = NA
+)
+
+
 
 ## Secondary dimension tables // look up table 
 lu_source <- data.frame(
@@ -111,6 +121,12 @@ lu_type_study <- data.frame(
 lu_wolf_population <- data.frame(
   wolf_population_id = NA,
   wolf_population_description = NA
+)
+
+lu_wolf_subspecies <- data.frame(
+  wolf_subspecies_id = NA,
+  wolf_subspecies_description = NA,
+  average_weigth = NA
 )
 
 lu_altitude_range <- data.frame(
@@ -162,24 +178,6 @@ world_human_footprint <- data.frame( # definition of columns to do
   filename = NA
 )
 
-canis_lupus_distribution <- data.frame( # definition of columns to do
-  canis_lupus_distribution = NA,
-  rast = NA,
-  filename = NA
-)
-
-alces_alces_distribution <- data.frame( # definition of columns to do
-  alces_alces_distribution = NA,
-  rast = NA,
-  filename = NA
-)
-
-species_n_distribution <- data.frame( # definition of columns to do
-  species_n_distribution = NA,
-  rast = NA,
-  filename = NA
-)
-
 
 
 
@@ -189,22 +187,21 @@ dm_f <- dm_from_data_frames(
   diet_analysis,
   site,
   reference,
+  diet_item,
   lu_source,
   lu_analytical_method,
   lu_identification_method,
   lu_temporal_scale,
   lu_type_study,
   lu_wolf_population,
+  lu_wolf_subspecies,
   lu_altitude_range,
   world_countries,
   world_dem,
   world_biome,
   world_climate,
   world_human_settlement,
-  world_human_footprint,
-  canis_lupus_distribution,
-  alces_alces_distribution,
-  species_n_distribution
+  world_human_footprint
 )
 
 
@@ -214,22 +211,21 @@ dm_f <- dm_f %>%
   dm_set_key("diet_analysis", "diet_analysis_id") %>%
   dm_set_key("site", "site_id") %>%
   dm_set_key("reference", "reference_id") %>%
+  dm_set_key("diet_item", "diet_item_id") %>%
   dm_set_key("lu_source", "source_id") %>%
   dm_set_key("lu_analytical_method", "analytical_method_id") %>%
   dm_set_key("lu_identification_method", "identification_method_id") %>%
   dm_set_key("lu_temporal_scale", "temporal_scale_id") %>%
   dm_set_key("lu_type_study", "type_study_id") %>%
   dm_set_key("lu_wolf_population", "wolf_population_id") %>%
+  dm_set_key("lu_wolf_subspecies", "wolf_subspecies_id") %>%
   dm_set_key("lu_altitude_range", "altitude_range_id") %>%
   dm_set_key("world_countries", "world_countries_id") %>%
   dm_set_key("world_dem", "world_dem") %>%
   dm_set_key("world_biome", "world_biome_id") %>%
   dm_set_key("world_climate", "world_climate_id") %>%
   dm_set_key("world_human_settlement", "world_human_settlement") %>%
-  dm_set_key("world_human_footprint", "world_human_footprint") %>%
-  dm_set_key("canis_lupus_distribution", "canis_lupus_distribution") %>%
-  dm_set_key("alces_alces_distribution", "alces_alces_distribution") %>%
-  dm_set_key("species_n_distribution", "species_n_distribution")
+  dm_set_key("world_human_footprint", "world_human_footprint")
 
 
 
@@ -239,12 +235,14 @@ dm_f <- dm_f %>%
     wolfdiet$diet_analysis_id == diet_analysis$diet_analysis_id,
     wolfdiet$site_id  == site$site_id,
     wolfdiet$reference_id == reference$reference_id,
+    wolfdiet$diet_item_id == diet_item$diet_item_id,
     diet_analysis$source_id == lu_source$source_id,
     diet_analysis$analytical_method_id == lu_analytical_method$analytical_method_id,
     diet_analysis$identification_method_id == lu_identification_method$identification_method_id,
     diet_analysis$temporal_scale_id == lu_temporal_scale$temporal_scale_id,
     diet_analysis$type_study_id == lu_type_study$type_study_id,
     site$wolf_population_id == lu_wolf_population$wolf_population_id,
+    site$wolf_subspecies_id == lu_wolf_subspecies$wolf_subspecies_id,
     site$altitude_range_id == lu_altitude_range$altitude_range_id,
     site$world_countries_id == world_countries$world_countries_id,
     site$world_dem == world_dem$world_dem,
@@ -252,9 +250,6 @@ dm_f <- dm_f %>%
     site$world_climate_id == world_climate$world_climate_id,
     site$world_human_settlement == world_human_settlement$world_human_settlement,
     site$world_human_footprint == world_human_footprint$world_human_footprint,
-    site$canis_lupus_distribution == canis_lupus_distribution$canis_lupus_distribution,
-    site$alces_alces_distribution == alces_alces_distribution$alces_alces_distribution,
-    site$species_n_distribution == species_n_distribution$species_n_distribution,
     reference$type_study_id == lu_type_study$type_study_id
   )
 
@@ -262,7 +257,7 @@ dm_f <- dm_f %>%
 ## Set tables' display in a data model
 display_col <- list(
   accent1 = c("wolfdiet"),
-  accent2 = c("diet_analysis", "site", "reference"),
+  accent2 = c("diet_analysis", "site", "reference", "diet_item"),
   accent3 = c(
     "lu_source",
     "lu_analytical_method",
@@ -270,6 +265,7 @@ display_col <- list(
     "lu_temporal_scale",
     "lu_type_study",
     "lu_wolf_population",
+    "lu_wolf_subspecies",
     "lu_altitude_range"
   ),
   accent4 = c(
@@ -278,10 +274,7 @@ display_col <- list(
     "world_biome",
     "world_climate",
     "world_human_settlement",
-    "world_human_footprint",
-    "canis_lupus_distribution",
-    "alces_alces_distribution",
-    "species_n_distribution"
+    "world_human_footprint"
   )
 )
 
@@ -290,13 +283,14 @@ dm_f <- dm_set_display(dm_f, display_col)
 
 ## Set table segment
 table_segments <- list(
-  main = c("wolfdiet", "diet_analysis", "site", "reference"),
+  main = c("wolfdiet", "diet_analysis", "site", "reference", "diet_item"),
   lu_tables = c("lu_source",
                 "lu_analytical_method",
                 "lu_identification_method",
                 "lu_temporal_scale",
                 "lu_type_study",
                 "lu_wolf_population",
+                "lu_wolf_subspecies",
                 "lu_altitude_range"
   ),
   env_data = c("world_countries",
@@ -304,10 +298,7 @@ table_segments <- list(
                "world_biome",
                "world_climate",
                "world_human_settlement",
-               "world_human_footprint",
-               "canis_lupus_distribution",
-               "alces_alces_distribution",
-               "species_n_distribution")
+               "world_human_footprint")
 )
 
 dm_f <- dm_set_segment(dm_f, table_segments)
@@ -324,4 +315,9 @@ graph <-
 
 ## Finally, the graph is rendered
 dm_render_graph(graph)
+
+## TO SAVE ##
+# open image in HTML
+# move the screen vertically (Ctrl + Alt + arrow)
+# clip image
 ```
