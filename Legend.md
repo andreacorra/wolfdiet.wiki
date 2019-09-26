@@ -19,7 +19,7 @@
 * [lu_type_study](#lu_type_study)
 * [lu_altitude_range](#lu_altitude_range)
 * [lu_wolf_population](#lu_wolf_population)
-* [lu_wolf_subspecies](#lu_lu_wolf_subspecies)
+* [lu_wolf_subspecies](#lu_wolf_subspecies)
 
 
 ### Environmental and socio-economic layers
