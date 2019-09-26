@@ -1,7 +1,7 @@
 The _preliminary_ structure of the database is visualized using the functions in [datamodelr](https://github.com/bergant/datamodelr) and [DiagrammeR](https://github.com/rich-iannone/DiagrammeR). A detailed [legend](https://github.com/andreacorra/WolfDiet/wiki/Legend) is also available in the wiki page.  
 
 EDIT: changed columns name note to notes
-![ERD table](https://github.com/andreacorra/WolfDiet/blob/master/images/ERD_schema.jpg)  
+![ERD table](https://github.com/andreacorra/WolfDiet/blob/master/images/ERD_schema.png)  
 
 Hereafter, the script used to generate the entity relationship diagram (ERD) table:
   ```r
