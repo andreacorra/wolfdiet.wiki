@@ -1,7 +1,7 @@
 The _preliminary_ structure of the database is visualized using the functions in [datamodelr](https://github.com/bergant/datamodelr) and [DiagrammeR](https://github.com/rich-iannone/DiagrammeR). A detailed [legend](https://github.com/andreacorra/WolfDiet/wiki/Legend) is also available in the wiki page.  
 
 EDIT: changed columns name note to notes
-![ERD table](https://github.com/andreacorra/WolfDiet/blob/master/images/ERD_schema.PNG)  
+![ERD table](https://github.com/andreacorra/WolfDiet/blob/master/images/ERD_schema2.PNG)  
 
 Hereafter, the script used to generate the entity relationship diagram (ERD) table:
   ```r
@@ -15,8 +15,8 @@ wolfdiet <- data.frame(
   wolfdiet_id = NA,
   diet_analysis_id = NA,
   site_id = NA,
-  diet_item_id = NA,         ##
-  diet_item_frequency = NA,  ##
+  diet_item_id = NA,         
+  diet_item_frequency = NA,  
   insert_timestamp = NA,
   update_timestamp = NA,
   notes = NA,
@@ -31,12 +31,14 @@ diet_analysis <- data.frame(
   analytical_method_id = NA,
   identification_method_id = NA,
   temporal_scale_id = NA,
+  derived_diet = NA,
   sample_size = NA,
   surface_area = NA,
   sampling_period = NA,
   time_series = NA,
   spatial_effort = NA,
   temporal_effort = NA,
+  total_effort = NA,
   insert_timestamp = NA,
   update_timestamp = NA,
   notes = NA
