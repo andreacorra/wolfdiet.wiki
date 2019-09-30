@@ -292,4 +292,4 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 (For more associated notes and detailed guidance on using these codes, see the Mapping Standards and Data Quality for the IUCN Red List Categories and Criteria. Version 1.16.)  
 
-All the data are used under the [Red List Terms and Conditions of Use](https://www.iucnredlist.org/terms/terms-of-use#16.%20Contact%20Information) (version 3, May 2017*)  
+All the data are used under the [Red List Terms and Conditions of Use](https://www.iucnredlist.org/terms/terms-of-use) (version 3, May 2017*)  
