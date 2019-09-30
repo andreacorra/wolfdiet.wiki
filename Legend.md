@@ -29,6 +29,8 @@
 * [world_dem](#world_dem)
 * [world_human_footprint](#world_human_footprint)
 * [world_human_settlement](#world_human_settlement)
+* [iucn_species_distribution](#iucn_species_distribution)
+
 
 For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure).  
 **EXTRA**: To format the Markdown tables for easier reading, I have used this useful [source](https://github.com/alanwsmith/markdown_table_formatter) through this very handy web [interface](http://markdowntable.com/).
@@ -126,7 +128,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `distribution_geom` |      | geometry          | geometry of the species distribution range (based on iucn)    |
 | `iucn_status`       |      | text              | iucn red list assessment                                      |
 | `year_assessment`   |      | integer           | year of the iucn red list assessment                          |
-| `average_weigth`    |      | double precision  | average weight of the species                                 |
+| `average_weigth`    |      | double precision  | average weight of the species in kilogram                     |
 | `insert_timestamp`  |      | timestamp with tz | date and time when the record was uploaded into the database  |
 | `update_timestamp`  |      | timestamp with tz | date and time when the record was updated (last time)         |
 | `notes`             |      | text              | additional information                                        |
@@ -269,3 +271,25 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `world_human_footprint`  | P   | integer    | Global Human Footprint              |
 | `rast`                   |     | raster     | raster file                         |
 | `filename`               |     | text       | identifying name given to the layer |
+
+
+## iucn_species_distribution
+### Geographic layer with species distribution according to iucn
+
+| Name column                 | Key | Data types        | Description                                   |
+| :---------------------------| :---| :-----------------| :---------------------------------------------|
+| `iucn_species_id`           | P   | integer           | DB identifier for the species                 |
+| `iucn_species_name`         |     | character varying | name of the species                           |
+| `presence`                  |     | character varying | presence of the species                       |
+| `origin`                    |     | character varying | origin of the species                         |
+| `seasonal`                  |     | character varying | seasonal distribution of the species          |
+| `compiler`                  |     | text              | compiler of the species information           |
+| `year`                      |     | integer           | year of assessment                            |
+| `citation`                  |     | text              | citation to use when referencing species data |
+| `legend`                    |     | text              | summary information on species distribution   |
+| `geom`                      |     | geometry          | geometry of the species distribution (area)   |
+| `filename`                  |     | text              | identifying name given to the layer           |
+
+(For more associated notes and detailed guidance on using these codes, see the Mapping Standards and Data Quality for the IUCN Red List Categories and Criteria. Version 1.16.)  
+
+All the data are used under the [Red List Terms and Conditions of Use](https://www.iucnredlist.org/terms/terms-of-use#16.%20Contact%20Information) (version 3, May 2017*)  
