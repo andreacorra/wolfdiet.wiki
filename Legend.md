@@ -125,7 +125,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `diet_item_id`      | P, F | integer           | DB identifier for the diet item                               |
 | `common_name`       |      | text              | common name of the diet item                                  |
 | `species_name`      |      | text              | species name (taxonomic classification)                       |
-| `distribution_geom` |      | geometry          | geometry of the species distribution range (based on iucn)    |
+| `distribution_geom` |      | geometry          | geometry of species distribution range (RESTRICTED USE)       |
 | `iucn_status`       |      | text              | iucn red list assessment                                      |
 | `year_assessment`   |      | integer           | year of the iucn red list assessment                          |
 | `average_weigth`    |      | double precision  | average weight of the species in kilogram                     |
@@ -275,6 +275,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 ## iucn_species_distribution
 ### Geographic layer with species distribution according to iucn
+Given the restrictions on data redistribution (for more information read [Red List Terms and Conditions of Use](https://www.iucnredlist.org/terms/terms-of-use)), the current table will not be shared. Data download must be done directly from the [IUCN Red List website](https://www.iucnredlist.org/) and according to IUCN [usage policy](https://www.iucnredlist.org/terms/terms-of-use#5.%20Usage). The detailed reference will be included in the products published.
 
 | Name column                 | Key | Data types        | Description                                   |
 | :---------------------------| :---| :-----------------| :---------------------------------------------|
@@ -290,6 +291,4 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `geom`                      |     | geometry          | geometry of the species distribution (area)   |
 | `filename`                  |     | text              | identifying name given to the layer           |
 
-(For more associated notes and detailed guidance on using these codes, see the Mapping Standards and Data Quality for the IUCN Red List Categories and Criteria. Version 1.16.)  
-
-All the data are used under the [Red List Terms and Conditions of Use](https://www.iucnredlist.org/terms/terms-of-use) (version 3, May 2017*)  
+(For more associated notes and detailed guidance on using these codes, see the Mapping Standards and Data Quality for the IUCN Red List Categories and Criteria. Version 1.16.)
