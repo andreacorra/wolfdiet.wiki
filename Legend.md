@@ -276,7 +276,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 
 ## iucn_species_distribution
 ### Geographic layer with species distribution according to iucn
-Given the restrictions on data redistribution (for more information read [Red List Terms and Conditions of Use](https://www.iucnredlist.org/terms/terms-of-use)), the current table will not be shared. Data download must be done directly from the [IUCN Red List website](https://www.iucnredlist.org/) and according to IUCN [usage policy](https://www.iucnredlist.org/terms/terms-of-use#5.%20Usage). The detailed reference will be included in the products published.
+Given the restrictions on data redistribution (for more information read [Red List Terms and Conditions of Use](https://www.iucnredlist.org/terms/terms-of-use)), the current table will not be shared. Data download must be done directly from the [IUCN Red List website](https://www.iucnredlist.org/) and according to IUCN [usage policy](https://www.iucnredlist.org/terms/terms-of-use#5.%20Usage).
 
 | Name column                 | Key | Data types        | Description                                   |
 | :---------------------------| :---| :-----------------| :---------------------------------------------|
