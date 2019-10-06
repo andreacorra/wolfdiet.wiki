@@ -211,15 +211,19 @@ For the complete structure of the database, click [here](https://github.com/andr
 ## world_country
 ### Geographic layer of the world's country
 
-| Name column                   | Key | Data types        | Description                         |
-| :-----------------------------| :---| :-----------------| :-----------------------------------|
-| `world_country_id`            | P   | integer           | DB identifier for the country       |
-| `world_country_description`   |     | character varying | description of the country          |
-| `iso`                         |     | integer           | ISO code for the country            |
-| `continent`                   |     | character varying | description of the continent        |
-| `geom`                        |     | geometry          | geometry of the country (area)      |
-| `filename`                    |     | text              | identifying name given to the layer |
+| Name column                   | Key | Data types        | Description                                       |
+| :-----------------------------| :---| :-----------------| :-------------------------------------------------|
+| `world_country_id`            | P   | integer           | DB identifier for the country                     |
+| `world_country_description`   |     | character varying | description of the country                        |
+| `iso`                         |     | integer           | ISO 3166-1 Alpha-3 Country Code                   |
+| `continent`                   |     | character varying | continental region UN Statistics                  |
+| `sub_region`                  |     | character varying | Geogrpahical sub-region UN Statistics             |
+| `area`                        |     | integer           | Land area, FAO Statistics (2002)                  |
+| `population`                  |     | double precision  | Population, World Polulation Prospects (2005)     |
+| `geom`                        |     | geometry          | geometry of the country (area)                    |
+| `filename`                    |     | text              | identifying name given to the layer               |
 
+The World Borders Dataset has been downloaded (and later adapted) from [thematicmapping.org]( http://thematicmapping.org/downloads/world_borders.php) by Bjorn Sandvik 
 
 ## world_dem
 ### Geographic layer of the world's Digital elevation model
