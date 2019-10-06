@@ -222,7 +222,6 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | `sub_region`                  |     | character varying | Geogrpahical sub-region UN Statistics             |
 | `population`                  |     | double precision  | Population, World Polulation Prospects (2005)     |
 | `geom`                        |     | geometry          | geometry of the country (area)                    |
-| `filename`                    |     | text              | identifying name given to the layer               |
 
 The World Borders Dataset has been downloaded (and later adapted) from [thematicmapping.org]( http://thematicmapping.org/downloads/world_borders.php) by Bjorn Sandvik 
 
