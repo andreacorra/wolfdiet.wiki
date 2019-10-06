@@ -129,7 +129,8 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `distribution_geom` |      | geometry          | geometry of species distribution range (RESTRICTED USE)       |
 | `iucn_status`       |      | text              | iucn red list assessment                                      |
 | `year_assessment`   |      | integer           | year of the iucn red list assessment                          |
-| `average_weight`    |      | double precision  | average weight of the species in kilogram                     |
+| `average_weight`    |      | double precision  | average weight of the species in kilogram 
+                                            (from [PanTHERIA database](esapubs.org/archive/ecol/E090/184/#data)  |
 | `insert_timestamp`  |      | timestamp with tz | date and time when the record was uploaded into the database  |
 | `update_timestamp`  |      | timestamp with tz | date and time when the record was updated (last time)         |
 | `notes`             |      | text              | additional information                                        |
