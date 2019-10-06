@@ -220,7 +220,6 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | `iso`                         |     | integer           | ISO 3166-1 Alpha-3 Country Code                   |
 | `continent`                   |     | character varying | continental region UN Statistics                  |
 | `sub_region`                  |     | character varying | Geogrpahical sub-region UN Statistics             |
-| `area`                        |     | integer           | Land area, FAO Statistics (2002)                  |
 | `population`                  |     | double precision  | Population, World Polulation Prospects (2005)     |
 | `geom`                        |     | geometry          | geometry of the country (area)                    |
 | `filename`                    |     | text              | identifying name given to the layer               |
