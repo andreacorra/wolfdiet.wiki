@@ -70,7 +70,8 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `time_series`              |      | integer           | number of intervals (seasons or years) in the diet analysis   |
 | `spatial_effort`           |      | double precision  | density of samples collected in the study area 
                                                           (sample size / surface)                                       |
-| `temporal_effort`          |      | double precision  | average number of samples per interval                        |
+| `temporal_effort`          |      | double precision  | average number of samples per interval 
+                                                          (sample size / time series)                                   |
 | `total_effort`             |      | integer           | number of months in which the sampling was carried out        |
 | `insert_timestamp`         |      | timestamp with tz | date and time when the record was uploaded into the database  |
 | `update_timestamp`         |      | timestamp with tz | date and time when the record was updated (last time)         |
