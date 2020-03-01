@@ -86,7 +86,6 @@ For the complete structure of the database, click [here](https://github.com/andr
 | `type_study_id`     | F    | integer           | DB identifier for the type of study performed                 |
 | `original_language` |      | character varying | original language of the study                                |
 | `doi`               |      | text              | Digital Object Identifier                                     |
-| `link`              |      | text              | link to the article                                           |
 | `insert_timestamp`  |      | timestamp with tz | date and time when the record was uploaded into the database  |
 | `update_timestamp`  |      | timestamp with tz | date and time when the record was updated (last time)         |
 | `notes`             |      | text              | additional information                                        |
@@ -226,7 +225,7 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 The World Borders Dataset has been downloaded (and later adapted) from [thematicmapping.org]( http://thematicmapping.org/downloads/world_borders.php) by Bjorn Sandvik 
 
 ## world_dem
-### Geographic layer of the world's Digital elevation model
+### Geographic layer of the world's Digital elevation model (*coming soon*)
 
 | Name column | Key | Data types | Description                         |
 | :-----------| :---| :----------| :-----------------------------------|
@@ -236,7 +235,7 @@ The World Borders Dataset has been downloaded (and later adapted) from [thematic
 
 
 ## world_biome
-### Geographic layer of the biome
+### Geographic layer of the biome (*coming soon*)
 
 | Name column               | Key | Data types        | Description                                             |
 | :-------------------------| :---| :-----------------| :-------------------------------------------------------|
@@ -248,7 +247,7 @@ The World Borders Dataset has been downloaded (and later adapted) from [thematic
 
 
 ## world_climate
-### Geographic layer of the climate
+### Geographic layer of the climate (*coming soon*)
 | Name column                 | Key | Data types        | Description                         |
 | :---------------------------| :---| :-----------------| :-----------------------------------|
 | `world_climate_id`          | P   | integer           | DB identifier for the climate       |
@@ -259,7 +258,7 @@ The World Borders Dataset has been downloaded (and later adapted) from [thematic
 
 
 ## world_human_settlement
-### Geographic layer of the world's human settlement
+### Geographic layer of the world's human settlement (*coming soon*)
 
 | Name column              | Key | Data types | Description                         |
 | :------------------------| :---| :----------| :-----------------------------------|
@@ -269,7 +268,7 @@ The World Borders Dataset has been downloaded (and later adapted) from [thematic
 
 
 ## world_human_footprint
-### Geographic layer of the world's human footprint index
+### Geographic layer of the world's human footprint index (*coming soon*)
 
 | Name column              | Key | Data types | Description                         |
 | :------------------------| :---| :----------| :-----------------------------------|
