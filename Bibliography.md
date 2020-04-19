@@ -1,1 +1,1 @@
-The complete bibliography of the studies reviewed and inserted in the database can be found as an SQLlite file in the (bibliography folder)[https://github.com/andreacorra/wolfdiet/tree/master/bibliography]
+The complete bibliography of the studies reviewed and inserted in the database can be found as an SQLlite file in the [bibliography folder](https://github.com/andreacorra/wolfdiet/tree/master/bibliography)
