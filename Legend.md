@@ -23,12 +23,16 @@
 
 
 ### Environmental and socio-economic layers
+#### Included
+* [world_country](#world_country) 
+
+#### Coming soon
 * [world_biome](#world_biome)
 * [world_climate](#world_climate)
-* [world_country](#world_country) 
 * [world_dem](#world_dem)
 * [world_human_footprint](#world_human_footprint)
 * [world_human_settlement](#world_human_settlement)
+
 
 ### Extra, not shared table
 * [iucn_species_distribution](#iucn_species_distribution)
