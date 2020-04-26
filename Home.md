@@ -1,3 +1,5 @@
+# Database legend
+
 ### Fact table
 * [wolfdiet](#wolfdiet)
 
