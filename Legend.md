@@ -128,7 +128,7 @@ For the complete structure of the database, click [here](https://github.com/andr
 |  :------------------|  :---|  :----------------|  :------------------------------------------------------------|
 | `diet_item_id`      | P, F | integer           | DB identifier for the diet item                               |
 | `common_name`       |      | text              | common name of the diet item                                  |
-| `taxon`             |      | text              | taxonomic classification                                      |
+| `taxon`             |      | text              | lower taxonomic classification of the diet item               |
 | `distribution_geom` |      | geometry          | geometry of species distribution range (RESTRICTED USE)       |
 | `iucn_status`       |      | text              | iucn red list assessment                                      |
 | `year_assessment`   |      | integer           | year of the iucn red list assessment                          |
