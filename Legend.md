@@ -1,5 +1,3 @@
-**Preliminary** legend for each database table:
-
 ### Fact table
 * [wolfdiet](#wolfdiet)
 
