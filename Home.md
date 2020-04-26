@@ -37,9 +37,6 @@
 ### Extra, not shared table
 * [iucn_species_distribution](#iucn_species_distribution)
 
-For the complete structure of the database, click [here](https://github.com/andreacorra/WolfDiet/wiki/Structure).  
-**EXTRA**: To format the Markdown tables for easier reading, I have used this useful [source](https://github.com/alanwsmith/markdown_table_formatter) through this very handy web [interface](http://markdowntable.com/).
-
 ## wolfdiet
 ### Fact table with information on the diet
 
