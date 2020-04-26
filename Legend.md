@@ -146,6 +146,7 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | Name column          | Key | Data types        | Description                                             |
 | :--------------------| :---| :-----------------| :-------------------------------------------------------|
 | `source_id`          | P, F| integer           | DB identifier for type of samples used in the analyses  |
+| `source_code`        |     | character varying | code for the type of samples used in the analyses       |
 | `source_description` |     | character varying | description of the type of samples used in the analyses |
 
 
@@ -155,6 +156,7 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | Name column                     | Key | Data types        | Description                             |
 | :-------------------------------| :---| :-----------------| :---------------------------------------|
 | `analytical_method_id`          | P, F| integer           | DB identifier for the analytical method |
+| `analytical_method_code`        |     | character varying | code for the analytical method          |
 | `analytical_method_description` |     | character varying | description of the analytical method    |
 
 
@@ -164,6 +166,7 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | Name column                         | Key | Data types        | Description                                 |
 | :-----------------------------------| :---| :-----------------| :-------------------------------------------|
 | `identification_method_id`          | P, F| integer           | DB identifier for the identification method |
+| `identification_method_code`        |     | character varying | code for the identification method          |
 | `identification_method_description` |     | character varying | description of the identification method    |
 
 
@@ -173,6 +176,7 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | Name column                  | Key | Data types        | Description                          |
 | :----------------------------| :---| :-----------------| :------------------------------------|
 | `temporal_scale_id`          | P, F| integer           | DB identifier for the temporal scale |
+| `temporal_scale_code`        |     | character varying | code for the temporal scale          |
 | `temporal_scale_description` |     | character varying | description of the temporal scale    |
 
 
@@ -182,7 +186,8 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | Name column              | Key | Data types        | Description                                   |
 | :------------------------| :---| :-----------------| :---------------------------------------------|
 | `type_study_id`          | P, F| integer           | DB identifier for the type of study performed |
-| `type_study_description` |     | character varying | description of type of study performed (scientific paper, thesis, etc)   |
+| `type_study_code`        |     | character varying | code for type of study performed              |
+| `type_study_description` |     | character varying | description of type of study performed        |
 
 
 ## lu_wolf_population
