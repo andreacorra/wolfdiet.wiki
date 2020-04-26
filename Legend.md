@@ -203,6 +203,8 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | `wolf_subspecies_description` |     | character varying | description of the wolf subspecies    |
 | `average_weight_kg`           |     | integer           | average weight of the subspecies in kg|
 
+The taxonomic classification follows [IUCN](https://www.iucnredlist.org/species/3746/119623865) recognized subspecies. Average weights were retrieved from: 
+[Canis lupus lupus](http://esapubs.org/archive/ecol/E090/184/metadata.htm), [Canis lupus italicus](https://books.google.it/books/about/Il_lupo_Biologia_e_gestione_nelle_Alpi_e.html?id=AJuaoAEACAAJ&redir_esc=y), [Canis lupus signatus](https://academic.oup.com/jmammal/article/88/3/606/1065987#19193968), [Canis lupus chanco](https://www.currentscience.ac.in/cs/Volumes/103/08/0885.pdf), [Canis lupus pallipes](http://cza.nic.in/uploads/documents/studbooks/english/nswolf.pdf).
 
 ## lu_altitude_range
 ### Look up table with information on the altitudinal range
