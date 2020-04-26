@@ -196,6 +196,7 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | Name column                   | Key | Data types        | Description                           |
 | :-----------------------------| :---| :-----------------| :-------------------------------------|
 | `wolf_population_id`          | P, F| integer           | DB identifier for the wolf population |
+| `wolf_population_code`        |     | character varying | code for the wolf population          |
 | `wolf_population_description` |     | character varying | description of the wolf population    |
 
 
@@ -205,6 +206,7 @@ As in [Newsome et al 2016](https://onlinelibrary.wiley.com/doi/abs/10.1111/mam.1
 | Name column                   | Key | Data types        | Description                           |
 | :-----------------------------| :---| :-----------------| :-------------------------------------|
 | `wolf_subspecies_id`          | P, F| integer           | DB identifier for the wolf subspecies |
+| `wolf_subspecies_code`        |     | character varying | code for the wolf subspecies          |
 | `wolf_subspecies_description` |     | character varying | description of the wolf subspecies    |
 | `average_weight_kg`           |     | integer           | average weight of the subspecies in kg|
 
@@ -217,6 +219,7 @@ The taxonomic classification follows [IUCN](https://www.iucnredlist.org/species/
 | Name column                  | Key | Data types        | Description                                       |
 | :----------------------------| :---| :-----------------| :-------------------------------------------------|
 | `altitude_range_id`          | P, F| integer           | DB identifier for the altitudinal range in meters |
+| `altitude_range_code`        |     | character varying | code for the altitudinal range in meters          |
 | `altitude_range_description` |     | character varying | description of the altitudinal range in meters    |
 
 
