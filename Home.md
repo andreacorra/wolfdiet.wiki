@@ -59,7 +59,7 @@
 
 | Name column                | Key  | Data types        | Description                                                   |
 |  :-------------------------|  :---|  :----------------|  :------------------------------------------------------------|
-| `diet_analysis_id`         | P, F | integer           | DB identifier for type of analysis used to calculate the diet |
+| `diet_analysis_id`         | P, F | integer           | DB identifier for the analysis used to calculate the diet |
 | `source_id`                | F    | integer           | DB identifier for type of samples used in the analyses        |
 | `analytical_method_id`     | F    | integer           | DB identifier for the analytical method                       |
 | `identification_method_id` | F    | integer           | DB identifier for the identification method                   |
